@@ -1,0 +1,1160 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Schede – Derivate (Classe quarta superiore)</title>
+
+  <!-- ========== MathJax CONFIG (usa $...$ e $$...$$) ========== -->
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['$', '$'], ['\\(', '\\)']],
+        displayMath: [['$$', '$$'], ['\\[', '\\]']]
+      },
+      options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+    };
+  </script>
+  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+
+  <style>
+    :root{
+      --bg: #0b1220;
+      --panel: #111b2f;
+      --panel2:#0f172a;
+      --text:#e5e7eb;
+      --muted:#a8b1c0;
+      --accent:#60a5fa;
+      --accent2:#34d399;
+      --warn:#fbbf24;
+      --danger:#fb7185;
+      --ok:#22c55e;
+      --border: rgba(255,255,255,.10);
+      --shadow: 0 10px 30px rgba(0,0,0,.35);
+      --radius: 16px;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+      --sans: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, Noto Sans, Helvetica, Arial, "Apple Color Emoji","Segoe UI Emoji";
+    }
+
+    /* Modalità alta leggibilità (DSA-friendly) */
+    body.readable{
+      --bg: #f6f7fb;
+      --panel:#ffffff;
+      --panel2:#ffffff;
+      --text:#0b1220;
+      --muted:#374151;
+      --border: rgba(0,0,0,.12);
+      --shadow: 0 8px 18px rgba(0,0,0,.10);
+    }
+
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family: var(--sans);
+      background: radial-gradient(1200px 800px at 20% -10%, rgba(96,165,250,.25), transparent 60%),
+                  radial-gradient(1200px 900px at 90% 10%, rgba(52,211,153,.16), transparent 55%),
+                  var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+    header{
+      position: sticky;
+      top:0;
+      z-index: 50;
+      backdrop-filter: blur(8px);
+      background: linear-gradient(to bottom, rgba(0,0,0,.55), rgba(0,0,0,.10));
+      border-bottom: 1px solid var(--border);
+    }
+    .wrap{max-width: 1100px; margin:0 auto; padding: 18px 16px;}
+    .top{
+      display:flex; gap:12px; align-items:center; justify-content: space-between; flex-wrap:wrap;
+    }
+    .title{
+      display:flex; flex-direction:column; gap:4px;
+    }
+    .title h1{
+      margin:0;
+      font-size: 20px;
+      letter-spacing: .2px;
+    }
+    .title .sub{
+      color: var(--muted);
+      font-size: 13px;
+    }
+    .controls{
+      display:flex; gap:10px; align-items:center; flex-wrap:wrap;
+    }
+    button, .btn{
+      appearance:none;
+      border:1px solid var(--border);
+      background: rgba(255,255,255,.06);
+      color: var(--text);
+      padding: 10px 12px;
+      border-radius: 12px;
+      cursor:pointer;
+      box-shadow: none;
+      font-weight: 600;
+    }
+    body.readable button, body.readable .btn{
+      background:#f3f4f6;
+    }
+    button:hover, .btn:hover{border-color: rgba(96,165,250,.55)}
+    .btn-accent{border-color: rgba(96,165,250,.45); background: rgba(96,165,250,.14);}
+    .btn-green{border-color: rgba(52,211,153,.45); background: rgba(52,211,153,.14);}
+
+    .nav{
+      margin-top: 12px;
+      display:flex; gap:8px; flex-wrap:wrap;
+    }
+    .chip{
+      border:1px solid var(--border);
+      background: rgba(255,255,255,.05);
+      color: var(--text);
+      padding: 8px 10px;
+      border-radius: 999px;
+      cursor:pointer;
+      font-size: 13px;
+    }
+    .chip[aria-current="true"]{
+      border-color: rgba(96,165,250,.70);
+      background: rgba(96,165,250,.18);
+    }
+
+    main .wrap{padding-top: 18px; padding-bottom: 60px;}
+    .card{
+      display:none;
+      background: linear-gradient(180deg, rgba(255,255,255,.04), rgba(255,255,255,.02));
+      border:1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      box-shadow: var(--shadow);
+    }
+    body.readable .card{
+      background: var(--panel);
+    }
+    .card.active{display:block}
+    .grid{
+      display:grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+    @media(min-width: 900px){
+      .grid.two{grid-template-columns: 1.1fr .9fr;}
+      .grid.three{grid-template-columns: 1fr 1fr 1fr;}
+    }
+
+    h2{margin:0 0 8px 0; font-size: 22px;}
+    h3{margin: 14px 0 8px 0; font-size: 16px; color: var(--accent);}
+    p{margin: 8px 0;}
+    ul{margin: 8px 0 8px 18px;}
+    li{margin: 6px 0;}
+    .callout{
+      border: 1px solid var(--border);
+      background: rgba(17,27,47,.55);
+      padding: 12px 12px;
+      border-radius: 14px;
+    }
+    body.readable .callout{background:#f9fafb}
+    .callout.warn{border-color: rgba(251,191,36,.45); background: rgba(251,191,36,.10);}
+    .callout.danger{border-color: rgba(251,113,133,.45); background: rgba(251,113,133,.10);}
+    .callout.ok{border-color: rgba(34,197,94,.45); background: rgba(34,197,94,.10);}
+    .tag{
+      display:inline-block;
+      padding: 2px 8px;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      font-size: 12px;
+      color: var(--muted);
+      margin-right: 6px;
+    }
+    .mono{font-family: var(--mono);}
+    .kpi{
+      display:flex; gap:10px; flex-wrap:wrap;
+      margin-top: 8px;
+    }
+    .kpi .pill{
+      border:1px solid var(--border);
+      border-radius: 999px;
+      padding: 8px 10px;
+      background: rgba(255,255,255,.04);
+      font-size: 13px;
+    }
+    body.readable .kpi .pill{background:#f3f4f6}
+
+    details{
+      border:1px solid var(--border);
+      border-radius: 14px;
+      padding: 10px 12px;
+      background: rgba(255,255,255,.03);
+    }
+    body.readable details{background:#f9fafb}
+    details summary{cursor:pointer; font-weight: 700;}
+    details .sol{margin-top: 10px; color: var(--text);}
+    .small{font-size: 13px; color: var(--muted);}
+
+    table{
+      width:100%;
+      border-collapse: collapse;
+      overflow:hidden;
+      border-radius: 14px;
+      border:1px solid var(--border);
+    }
+    th, td{
+      padding: 10px 10px;
+      border-bottom:1px solid var(--border);
+      vertical-align: top;
+    }
+    th{
+      text-align:left;
+      background: rgba(96,165,250,.10);
+    }
+
+    .quiz{
+      border:1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px;
+      background: rgba(255,255,255,.03);
+    }
+    body.readable .quiz{background:#f9fafb}
+    .quiz .q{font-weight: 800; margin-bottom: 6px;}
+    .quiz label{display:block; margin: 8px 0; cursor:pointer;}
+    .quiz .actions{display:flex; gap:8px; flex-wrap:wrap; margin-top: 10px;}
+    .result{margin-top: 10px; font-weight: 800;}
+    .result.ok{color: var(--accent2)}
+    .result.bad{color: var(--danger)}
+
+    .hr{
+      height:1px; background: var(--border); margin: 16px 0;
+    }
+
+    /* Stampa */
+    @media print{
+      header{position: static; background:none; border:none;}
+      body{background: #fff; color:#000;}
+      .chip, .controls button{display:none!important;}
+      .card{display:block!important; box-shadow:none; page-break-inside: avoid; background:#fff; border:1px solid #ddd;}
+      a{color:#000; text-decoration:underline;}
+    }
+  </style>
+</head>
+
+<body>
+<header>
+  <div class="wrap">
+    <div class="top">
+      <div class="title">
+        <h1>Derivate – Schede interattive (classe quarta)</h1>
+        <div class="sub">
+          Teoria + esempi + esercizi (con soluzioni a scomparsa) + errori comuni. Apri il file in browser.
+        </div>
+      </div>
+      <div class="controls">
+        <button class="btn btn-accent" id="btnReadable" title="Modalità alta leggibilità (utile per DSA/PDP)">Modalità alta leggibilità</button>
+        <button class="btn btn-green" onclick="window.print()">Stampa / PDF</button>
+      </div>
+    </div>
+
+    <nav class="nav" id="navChips" aria-label="Schede">
+      <!-- popolato via JS -->
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+
+    <!-- SCHEDA 1 -->
+    <section class="card active" id="scheda-1" data-title="1) Perché le derivate? (motivazione)">
+      <h2>1) Perché si studiano le derivate? (curiosità e applicazioni)</h2>
+
+      <div class="grid two">
+        <div>
+          <p>
+            La derivata è uno strumento per rispondere a domande del tipo:
+            <strong>“quanto cambia”</strong> una grandezza quando ne cambia un’altra, e
+            <strong>“con quale inclinazione”</strong> una curva procede in un punto.
+          </p>
+
+          <div class="callout ok">
+            <span class="tag">Idea chiave</span>
+            <strong>Derivata = pendenza della tangente = tasso di variazione istantaneo.</strong><br/>
+            Se $y=f(x)$, allora $f'(a)$ descrive “come varia $f$” in prossimità di $x=a$.
+          </div>
+
+          <h3>Applicazioni pratiche (in linguaggio “da realtà”)</h3>
+          <ul>
+            <li><strong>Fisica</strong>: da posizione $s(t)$ ottieni velocità $v(t)=s'(t)$ e accelerazione $a(t)=v'(t)=s''(t)$. ([openstax.org](https://openstax.org/books/calculus-volume-1/pages/3-4-derivatives-as-rates-of-change?utm_source=openai))</li>
+            <li><strong>Biologia / demografia</strong>: crescita di popolazione: la derivata indica la velocità di crescita (e come cambia nel tempo). ([openstax.org](https://openstax.org/books/calculus-volume-1/pages/3-4-derivatives-as-rates-of-change?utm_source=openai))</li>
+            <li><strong>Economia</strong>: costi e ricavi “marginali” (quanto cambia il costo se produco 1 unità in più). ([openstax.org](https://openstax.org/books/calculus-volume-1/pages/3-4-derivatives-as-rates-of-change?utm_source=openai))</li>
+            <li><strong>Ingegneria</strong>: ottimizzazione (minimizzare consumo, massimizzare resistenza, ecc.) → si cercano punti in cui $f'(x)=0$ (candidati a massimi/minimi).</li>
+            <li><strong>Informatica / AI</strong>: molti algoritmi di “apprendimento” regolano parametri seguendo il <em>gradiente</em> (in 1D: il segno di $f'(x)$ dice se “salire” o “scendere”).</li>
+            <li><strong>Chimica / medicina</strong>: concentrazione di un farmaco nel tempo: derivata positiva/negativa indica assorbimento/eliminazione.</li>
+          </ul>
+
+          <div class="callout warn">
+            <strong>Per agganciare la classe (domande-stimolo):</strong>
+            <ul>
+              <li>“Se ho un grafico posizione-tempo, come leggo la velocità in un istante?”</li>
+              <li>“Se aumento un po’ $x$, $f(x)$ aumenta o diminuisce? E quanto velocemente?”</li>
+              <li>“Dove una montagna (grafico) è in cima o in fondo?”</li>
+            </ul>
+          </div>
+        </div>
+
+        <div>
+          <div class="callout">
+            <h3>Mini-attività (5–10 min): dalla velocità media a quella istantanea</h3>
+            <p>
+              Immagina un moto con $s(t)=t^2$ (metri) e $t$ in secondi.
+              Calcola la velocità media tra $t=2$ e $t=2+h$:
+              $$\frac{s(2+h)-s(2)}{h}=\frac{(2+h)^2-4}{h}=\frac{4+4h+h^2-4}{h}=4+h.$$
+              Se $h$ è molto piccolo, la velocità “quasi istantanea” è vicina a $4$.
+            </p>
+            <p>
+              <strong>Idea:</strong> facendo $h\to 0$ ottieni la derivata: $s'(2)=4$.
+            </p>
+          </div>
+
+          <div class="hr"></div>
+
+          <div class="callout danger">
+            <h3>Errori comuni (già da qui)</h3>
+            <ul>
+              <li><strong>Confondere “media” e “istantanea”</strong>: $\frac{\Delta s}{\Delta t}$ è media su un intervallo, $s'(t)$ è in un istante.</li>
+              <li><strong>Dire “derivata = velocità” sempre</strong>: è vero solo quando la funzione rappresenta una posizione rispetto al tempo.</li>
+            </ul>
+          </div>
+
+          <div class="hr"></div>
+
+          <div class="callout">
+            <h3>Approfondimento online (interattivo)</h3>
+            <p class="small">
+              Se hai internet in classe, puoi usare un applet GeoGebra per visualizzare tangente e derivata:
+              (link nella scheda “Risorse online”).
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SCHEDA 2 -->
+    <section class="card" id="scheda-2" data-title="2) Secanti, tangente, rapporto incrementale">
+      <h2>2) Secanti, tangente e rapporto incrementale</h2>
+
+      <div class="grid two">
+        <div>
+          <h3>Idea geometrica: dalla secante alla tangente</h3>
+          <p>
+            Presi due punti $A(a,f(a))$ e $B(a+h,f(a+h))$ sul grafico,
+            la retta secante $AB$ ha coefficiente angolare:
+            $$m_{sec}(h)=\frac{f(a+h)-f(a)}{h}.$$
+            Questo è il <strong>rapporto incrementale</strong> (o <em>difference quotient</em>). ([en.wikipedia.org](https://en.wikipedia.org/wiki/Difference_quotient?utm_source=openai))
+          </p>
+          <p>
+            Se, facendo tendere $h$ a $0$, la secante “si trasforma” in una retta limite,
+            quella retta è la <strong>tangente</strong> nel punto $A$. ([en.wikipedia.org](https://en.wikipedia.org/wiki/Tangent?utm_source=openai))
+          </p>
+
+          <div class="callout ok">
+            <span class="tag">Formula</span>
+            <strong>Derivata in $a$:</strong>
+            $$f'(a)=\lim_{h\to 0}\frac{f(a+h)-f(a)}{h}.$$
+            Se il limite esiste ed è finito, $f$ è <strong>derivabile</strong> in $a$.
+          </div>
+
+          <div class="callout warn">
+            <strong>Attenzione concettuale:</strong>
+            la derivata è un <em>limite</em>. Non si può “mettere $h=0$” nel rapporto incrementale
+            (diventeresti $\frac{0}{0}$).
+          </div>
+        </div>
+
+        <div>
+          <div class="callout">
+            <h3>Laboratorio veloce (senza grafici): avviciniamo la tangente</h3>
+            <p>Considera $f(x)=x^2$ e il punto $a=3$.</p>
+            <p>Allora:</p>
+            $$\frac{f(3+h)-f(3)}{h}=\frac{(3+h)^2-9}{h}=\frac{6h+h^2}{h}=6+h.$$
+            <p>
+              Se $h=1$ ottieni $7$, se $h=0.1$ ottieni $6.1$, se $h=-0.01$ ottieni $5.99$…
+              quindi $f'(3)=6$.
+            </p>
+          </div>
+
+          <div class="hr"></div>
+
+          <div class="quiz" data-answer="b">
+            <div class="q">Quiz lampo: qual è il significato di $\dfrac{f(a+h)-f(a)}{h}$?</div>
+            <label><input type="radio" name="q1" value="a"> a) È sempre la derivata</label>
+            <label><input type="radio" name="q1" value="b"> b) È la pendenza della secante tra $a$ e $a+h$</label>
+            <label><input type="radio" name="q1" value="c"> c) È la tangente nel punto $a$</label>
+            <div class="actions">
+              <button onclick="checkQuiz(this)">Verifica</button>
+              <button onclick="resetQuiz(this)">Reset</button>
+            </div>
+            <div class="result" aria-live="polite"></div>
+          </div>
+
+          <div class="hr"></div>
+
+          <div class="callout danger">
+            <h3>Errori comuni (e correzione)</h3>
+            <ul>
+              <li><strong>Errore:</strong> “se la funzione è continua allora è derivabile”.<br/>
+                  <strong>Correzione:</strong> derivabile ⇒ continua, ma non vale il contrario (es. $|x|$ in $0$).</li>
+              <li><strong>Errore:</strong> “il rapporto incrementale con $h$ piccolo è già la derivata”.<br/>
+                  <strong>Correzione:</strong> è una <em>stima</em>, utile sperimentalmente, ma non è “esatto”.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SCHEDA 3 -->
+    <section class="card" id="scheda-3" data-title="3) Definizione, notazioni, derivabilità">
+      <h2>3) Definizione, notazioni e derivabilità</h2>
+
+      <h3>Definizione (forma con $h$)</h3>
+      <div class="callout ok">
+        $$f'(a)=\lim_{h\to 0}\frac{f(a+h)-f(a)}{h}.$$
+        <p class="small">
+          La derivata è la pendenza della tangente e anche il “miglior” coefficiente di variazione locale. ([en.wikipedia.org](https://en.wikipedia.org/wiki/Derivative?utm_source=openai))
+        </p>
+      </div>
+
+      <h3>Notazioni usate</h3>
+      <ul>
+        <li>$f'(x)$ (Lagrange), $y'$</li>
+        <li>$\dfrac{dy}{dx}$ (Leibniz) – utile quando pensi a “variazioni”</li>
+        <li>$D f(x)$ (meno comune nel triennio, ma si vede)</li>
+      </ul>
+
+      <div class="grid two">
+        <div>
+          <h3>Derivata destra e sinistra</h3>
+          <p>
+            Si definiscono:
+            $$f'_+(a)=\lim_{h\to 0^+}\frac{f(a+h)-f(a)}{h},\qquad
+              f'_-(a)=\lim_{h\to 0^-}\frac{f(a+h)-f(a)}{h}.$$
+          </p>
+          <div class="callout">
+            <strong>Condizione di derivabilità in $a$:</strong>
+            $f$ è derivabile in $a$ se <strong>esistono finite e uguali</strong> $f'_+(a)$ e $f'_-(a)$.
+          </div>
+
+          <h3>Continuità e derivabilità</h3>
+          <div class="callout warn">
+            <strong>Teorema:</strong> se $f$ è derivabile in $a$, allora è continua in $a$.<br/>
+            <strong>Ma:</strong> $f$ può essere continua e non derivabile (angolo, cuspide, ecc.).
+          </div>
+        </div>
+
+        <div>
+          <h3>Esempi classici di “non derivabilità”</h3>
+          <ul>
+            <li><strong>Angolo (spigolo)</strong>: $f(x)=|x|$ in $0$. Qui $f'_-(0)=-1$, $f'_+(0)=1$ ⇒ non derivabile.</li>
+            <li><strong>Tangente verticale</strong>: pendenza “infinita” (nei programmi spesso si dice “derivata non finita”).</li>
+            <li><strong>Discontinuità</strong>: se non è continua, non può essere derivabile.</li>
+          </ul>
+
+          <div class="callout danger">
+            <h3>Errori comuni</h3>
+            <ul>
+              <li><strong>“Derivata in un punto” vs “funzione derivata”</strong>: $f'(2)$ è un numero, $f'(x)$ è una funzione.</li>
+              <li><strong>Dimenticare il dominio</strong>: la derivabilità ha senso solo dove la funzione è definita.</li>
+              <li><strong>Derivata infinita trattata come numero</strong>: se “diverge”, non è derivata finita.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SCHEDA 4 -->
+    <section class="card" id="scheda-4" data-title="4) Derivate fondamentali (formulario)">
+      <h2>4) Derivate fondamentali (da sapere a memoria)</h2>
+
+      <div class="callout">
+        <p><span class="tag">Suggerimento didattico</span>
+          Prima di fare esercizi complessi: 3 minuti di “riscaldamento” con derivate di base (flash-card).
+        </p>
+      </div>
+
+      <table>
+        <thead>
+          <tr><th>Funzione</th><th>Derivata</th><th>Note dominio</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>$k$ (costante)</td>
+            <td>$0$</td>
+            <td>$k\in\mathbb{R}$</td>
+          </tr>
+          <tr>
+            <td>$x$</td>
+            <td>$1$</td>
+            <td>tutto $\mathbb{R}$</td>
+          </tr>
+          <tr>
+            <td>$x^n$</td>
+            <td>$n x^{n-1}$</td>
+            <td>se $n\in\mathbb{N}$: tutto $\mathbb{R}$</td>
+          </tr>
+          <tr>
+            <td>$x^\alpha$</td>
+            <td>$\alpha x^{\alpha-1}$</td>
+            <td>spesso si assume $x>0$ se $\alpha\in\mathbb{R}$ non intero</td>
+          </tr>
+          <tr>
+            <td>$\sqrt{x}$</td>
+            <td>$\dfrac{1}{2\sqrt{x}}$</td>
+            <td>$x>0$ per la derivata</td>
+          </tr>
+          <tr>
+            <td>$e^x$</td>
+            <td>$e^x$</td>
+            <td>tutto $\mathbb{R}$</td>
+          </tr>
+          <tr>
+            <td>$a^x$</td>
+            <td>$a^x\ln a$</td>
+            <td>$a>0,\ a\neq 1$</td>
+          </tr>
+          <tr>
+            <td>$\ln x$</td>
+            <td>$\dfrac{1}{x}$</td>
+            <td>$x>0$</td>
+          </tr>
+          <tr>
+            <td>$\log_a x$</td>
+            <td>$\dfrac{1}{x\ln a}$</td>
+            <td>$x>0,\ a>0,\ a\neq 1$</td>
+          </tr>
+          <tr>
+            <td>$\sin x$</td>
+            <td>$\cos x$</td>
+            <td>tutto $\mathbb{R}$</td>
+          </tr>
+          <tr>
+            <td>$\cos x$</td>
+            <td>$-\sin x$</td>
+            <td>tutto $\mathbb{R}$</td>
+          </tr>
+          <tr>
+            <td>$\tan x$</td>
+            <td>$\dfrac{1}{\cos^2 x}$</td>
+            <td>$\cos x\neq 0$</td>
+          </tr>
+          <tr>
+            <td>$\arcsin x$</td>
+            <td>$\dfrac{1}{\sqrt{1-x^2}}$</td>
+            <td>$|x|<1$ per la derivata</td>
+          </tr>
+          <tr>
+            <td>$\arccos x$</td>
+            <td>$-\dfrac{1}{\sqrt{1-x^2}}$</td>
+            <td>$|x|<1$ per la derivata</td>
+          </tr>
+          <tr>
+            <td>$\arctan x$</td>
+            <td>$\dfrac{1}{1+x^2}$</td>
+            <td>tutto $\mathbb{R}$</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="hr"></div>
+
+      <div class="callout danger">
+        <h3>Errori comuni (formulario)</h3>
+        <ul>
+          <li><strong>Segni trigonometria</strong>: $(\cos x)'=-\sin x$ (il meno è frequentissimo da perdere).</li>
+          <li><strong>Logaritmi</strong>: $\log_a x$ non ha derivata $1/x$ (quella è di $\ln x$).</li>
+          <li><strong>Radici/potenze frazionarie</strong>: attenzione al dominio (es. $\sqrt{x}$ derivabile solo per $x>0$).</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- SCHEDA 5 -->
+    <section class="card" id="scheda-5" data-title="5) Regole di derivazione (strategie)">
+      <h2>5) Regole di derivazione (come “scomporre” una funzione)</h2>
+
+      <div class="grid two">
+        <div>
+          <h3>Regole operative principali</h3>
+          <div class="callout ok">
+            <ul>
+              <li><strong>Linearità</strong>:
+                $$D[kf(x)]=k f'(x),\qquad D[f(x)+g(x)]=f'(x)+g'(x).$$
+              </li>
+              <li><strong>Prodotto</strong>:
+                $$D[f(x)g(x)]=f'(x)g(x)+f(x)g'(x).$$
+              </li>
+              <li><strong>Quoziente</strong> (con $g(x)\neq 0$):
+                $$D\!\left[\frac{f(x)}{g(x)}\right]=\frac{f'(x)g(x)-f(x)g'(x)}{(g(x))^2}.$$
+              </li>
+              <li><strong>Catena</strong> (composizione):
+                $$D[f(g(x))]=f'(g(x))\cdot g'(x).$$ ([openstax.org](https://openstax.org/books/calculus-volume-1/pages/3-6-the-chain-rule?utm_source=openai))
+              </li>
+              <li><strong>Potenza di funzione</strong>:
+                $$D[(u(x))^\alpha]=\alpha (u(x))^{\alpha-1}\,u'(x).$$
+              </li>
+            </ul>
+          </div>
+
+          <h3>Schema “a semaforo” per scegliere la regola</h3>
+          <ul>
+            <li><span class="tag">Somma/differenza</span> deriva termine a termine.</li>
+            <li><span class="tag">Prodotto</span> usa regola prodotto (non “moltiplicare le derivate”).</li>
+            <li><span class="tag">Quoziente</span> usa regola quoziente (o riscrivi come prodotto con potenza negativa se ti aiuta).</li>
+            <li><span class="tag">Composizione</span> riconosci “funzione esterna” e “interna” → catena.</li>
+          </ul>
+
+          <div class="callout warn">
+            <strong>Consiglio pratico:</strong> prima di derivare, riscrivi la funzione evidenziando le “strutture”:
+            <span class="mono">u(x)=..., v(x)=...</span> e poi applica le regole.
+          </div>
+        </div>
+
+        <div>
+          <h3>Esempio guidato (catena + polinomio)</h3>
+          <p>Deriva $y=(2x^3-3x^2+x-1)^4$.</p>
+          <p>
+            Poni $u(x)=2x^3-3x^2+x-1$ e $y=(u(x))^4$.
+          </p>
+          <p>
+            Allora:
+            $$y' = 4(u(x))^3\cdot u'(x),\qquad u'(x)=6x^2-6x+1.$$
+            Quindi
+            $$y'=4(2x^3-3x^2+x-1)^3(6x^2-6x+1).$$
+          </p>
+
+          <div class="hr"></div>
+
+          <div class="callout danger">
+            <h3>Errori comuni (e come evitarli)</h3>
+            <ul>
+              <li><strong>Catena dimenticata</strong>: $(u^4)'=4u^3\color{#fb7185}{\cdot u'}$ (non fermarti a $4u^3$).</li>
+              <li><strong>Quoziente sbagliato</strong>: $\left(\frac{f}{g}\right)'\neq \frac{f'}{g'}$.</li>
+              <li><strong>Prodotto sbagliato</strong>: $(fg)'\neq f'g'$.</li>
+              <li><strong>Segni</strong>: attenzione a $(-\sin x)$ e a $(x^{-n})'=-n x^{-n-1}$.</li>
+            </ul>
+          </div>
+
+          <div class="hr"></div>
+
+          <div class="quiz" data-answer="c">
+            <div class="q">Quiz: la derivata di $h(x)=\sin(x^3)$ è</div>
+            <label><input type="radio" name="q2" value="a"> a) $\cos x^3$</label>
+            <label><input type="radio" name="q2" value="b"> b) $3x^2\sin(x^3)$</label>
+            <label><input type="radio" name="q2" value="c"> c) $3x^2\cos(x^3)$</label>
+            <div class="actions">
+              <button onclick="checkQuiz(this)">Verifica</button>
+              <button onclick="resetQuiz(this)">Reset</button>
+            </div>
+            <div class="result" aria-live="polite"></div>
+          </div>
+        </div>
+      </div>
+
+      <p class="small">
+        Nota: le regole di derivazione (somma, prodotto, quoziente, catena) sono standard in ogni testo di Analisi e in risorse come OpenStax. ([openstax.org](https://openstax.org/books/calculus-volume-1/pages/3-3-differentiation-rules?utm_source=openai))
+      </p>
+    </section>
+
+    <!-- SCHEDA 6 -->
+    <section class="card" id="scheda-6" data-title="6) Derivata della funzione inversa">
+      <h2>6) Derivata della funzione inversa</h2>
+
+      <div class="callout ok">
+        <p>
+          Se $f$ è invertibile e derivabile e $f'(x)\neq 0$, allora la derivata dell’inversa soddisfa:
+          $$\big(f^{-1}\big)'(y)=\frac{1}{f'(x)}\quad \text{dove } y=f(x) \text{ e } x=f^{-1}(y).$$ ([openstax.org](https://openstax.org/books/calculus-volume-1/pages/3-7-derivatives-of-inverse-functions?utm_source=openai))
+        </p>
+      </div>
+
+      <div class="grid two">
+        <div>
+          <h3>Procedura pratica (molto utile negli esercizi)</h3>
+          <ol>
+            <li>Scegli il valore $y_0$ in cui vuoi la derivata dell’inversa.</li>
+            <li>Risolvi $f(x_0)=y_0$ per trovare $x_0$.</li>
+            <li>Calcola $f'(x_0)$.</li>
+            <li>Concludi: $\big(f^{-1}\big)'(y_0)=\dfrac{1}{f'(x_0)}$.</li>
+          </ol>
+
+          <div class="callout warn">
+            <strong>Interpretazione geometrica:</strong>
+            le tangenti di $f$ e $f^{-1}$ in punti corrispondenti hanno pendenze reciproche.
+          </div>
+        </div>
+
+        <div>
+          <h3>Esempio</h3>
+          <p>Sia $f(x)=\sqrt{x+2}-1$ (dominio $x\ge -2$). Calcola $\big(f^{-1}\big)'(1)$.</p>
+          <p>
+            1) Trovo $x_0$ da $f(x_0)=1$: $\sqrt{x_0+2}-1=1 \Rightarrow \sqrt{x_0+2}=2 \Rightarrow x_0=2$.
+          </p>
+          <p>
+            2) $f'(x)=\dfrac{1}{2\sqrt{x+2}}$ quindi $f'(2)=\dfrac{1}{2\sqrt{4}}=\dfrac14$.
+          </p>
+          <p>
+            3) $\big(f^{-1}\big)'(1)=\dfrac{1}{f'(2)}=\dfrac{1}{1/4}=4$.
+          </p>
+
+          <div class="callout danger">
+            <h3>Errori comuni</h3>
+            <ul>
+              <li><strong>Invertire nel punto sbagliato</strong>: serve $x_0$ tale che $f(x_0)=y_0$.</li>
+              <li><strong>Dimenticare la condizione $f'(x_0)\neq 0$</strong>: se è 0, la reciproca “esplode”.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SCHEDA 7 -->
+    <section class="card" id="scheda-7" data-title="7) Tangente, punti stazionari, linearizzazione">
+      <h2>7) Retta tangente, punti stazionari e (bonus) linearizzazione</h2>
+
+      <div class="grid two">
+        <div>
+          <h3>Equazione della tangente</h3>
+          <div class="callout ok">
+            <p>
+              Se $f$ è derivabile in $x_0$, la tangente in $(x_0, f(x_0))$ è:
+              $$y-f(x_0)=f'(x_0)(x-x_0).$$ ([en.wikipedia.org](https://en.wikipedia.org/wiki/Tangent?utm_source=openai))
+            </p>
+          </div>
+
+          <h3>Punti stazionari (tangente orizzontale)</h3>
+          <p>
+            Se $f'(c)=0$, allora la tangente è orizzontale in $x=c$ (candidato a massimo/minimo/flesso).
+          </p>
+          <div class="callout warn">
+            <strong>Attenzione:</strong> $f'(c)=0$ è una condizione necessaria per estremi interni (se derivabile),
+            ma non sufficiente: serve studio del segno di $f'$ o altri criteri (che farai nelle schede su monotonia).
+          </div>
+        </div>
+
+        <div>
+          <h3>Linearizzazione (tangent line approximation)</h3>
+          <p>
+            La tangente “approssima” $f$ vicino a $x=a$:
+            $$f(x)\approx f(a)+f'(a)(x-a).$$ ([openstax.org](https://openstax.org/books/calculus-volume-1/pages/4-2-linear-approximations-and-differentials?utm_source=openai))
+          </p>
+          <div class="callout">
+            <p><strong>Esempio rapido:</strong> approssima $e^{0.02}$ vicino a $0$.</p>
+            <p>
+              $f(x)=e^x$, $f(0)=1$, $f'(0)=1$ ⇒ $e^x\approx 1+x$ vicino a 0.
+              Quindi $e^{0.02}\approx 1.02$ (valore reale circa 1.0202…).
+            </p>
+          </div>
+
+          <div class="callout danger">
+            <h3>Errori comuni</h3>
+            <ul>
+              <li><strong>Inserire $x_0$ sbagliato</strong> nella formula della tangente: ricontrolla sempre $(x_0,f(x_0))$.</li>
+              <li><strong>Credere che l’approssimazione valga “lontano”</strong>: la linearizzazione funziona solo per $x$ vicino ad $a$.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SCHEDA 8 -->
+    <section class="card" id="scheda-8" data-title="8) Esercizi guidati (step-by-step)">
+      <h2>8) Esercizi guidati (step-by-step)</h2>
+      <p class="small">
+        Obiettivo: consolidare <em>procedura</em> e <em>controlli</em> (dominio, regola giusta, semplificazione).
+      </p>
+
+      <details open>
+        <summary>Esercizio 1 (definizione): derivata in un punto di una razionale</summary>
+        <div class="sol">
+          <p><strong>Testo.</strong> Sia $f(x)=\dfrac{x^2-2}{x+1}$. Calcola $f'(-2)$ usando la definizione.</p>
+
+          <details>
+            <summary>Passo 0: controllo di dominio</summary>
+            <div class="sol">
+              <p>Il denominatore $x+1\neq 0$. In $x=-2$ è ok: $-2+1=-1\neq 0$.</p>
+            </div>
+          </details>
+
+          <details>
+            <summary>Passo 1: scrivo la definizione</summary>
+            <div class="sol">
+              $$f'(-2)=\lim_{h\to 0}\frac{f(-2+h)-f(-2)}{h}.$$
+            </div>
+          </details>
+
+          <details>
+            <summary>Passo 2: calcolo $f(-2)$ e $f(-2+h)$</summary>
+            <div class="sol">
+              $$f(-2)=\frac{(-2)^2-2}{-2+1}=\frac{4-2}{-1}=-2.$$
+              $$f(-2+h)=\frac{(-2+h)^2-2}{(-2+h)+1}=\frac{(h-2)^2-2}{h-1}=\frac{h^2-4h+2}{h-1}.$$
+            </div>
+          </details>
+
+          <details>
+            <summary>Passo 3: costruisco il rapporto incrementale e semplifico</summary>
+            <div class="sol">
+              $$\frac{f(-2+h)-f(-2)}{h}
+              =\frac{\frac{h^2-4h+2}{h-1}-(-2)}{h}
+              =\frac{\frac{h^2-4h+2+2(h-1)}{h-1}}{h}
+              =\frac{\frac{h^2-2h}{h-1}}{h}
+              =\frac{h(h-2)}{(h-1)h}
+              =\frac{h-2}{h-1}.$$
+            </div>
+          </details>
+
+          <details>
+            <summary>Passo 4: limite</summary>
+            <div class="sol">
+              $$f'(-2)=\lim_{h\to 0}\frac{h-2}{h-1}=\frac{-2}{-1}=2.$$
+            </div>
+          </details>
+
+          <div class="callout danger">
+            <strong>Errori tipici:</strong>
+            <ul>
+              <li>Perdere un segno quando sottrai $f(-2)$ (qui era $-2$).</li>
+              <li>Semplificare “a caso”: prima metti tutto a denominatore comune.</li>
+              <li>Dimenticare che $h\neq 0$ durante la semplificazione (ma puoi semplificare fattori $h$ e poi fare il limite).</li>
+            </ul>
+          </div>
+        </div>
+      </details>
+
+      <details>
+        <summary>Esercizio 2: tangente a $y=e^x$ in $x_0=0$ (metodo rapido)</summary>
+        <div class="sol">
+          <p><strong>Testo.</strong> Trova la retta tangente a $y=e^x$ nel punto di ascissa $x_0=0$.</p>
+          <p>1) $f(0)=e^0=1$.</p>
+          <p>2) $f'(x)=e^x$ ⇒ $f'(0)=1$.</p>
+          <p>3) Tangente: $y-1=1(x-0)$ ⇒ <strong>$y=x+1$</strong>.</p>
+
+          <div class="callout danger">
+            <strong>Errori tipici:</strong>
+            <ul>
+              <li>Usare $y=f'(x_0)x+f(x_0)$ (formula sbagliata): la corretta è $y-f(x_0)=f'(x_0)(x-x_0)$.</li>
+            </ul>
+          </div>
+        </div>
+      </details>
+
+      <details>
+        <summary>Esercizio 3: derivata della funzione inversa in un valore</summary>
+        <div class="sol">
+          <p><strong>Testo.</strong> Per $f(x)=\sqrt{x+2}-1$, calcola $\big(f^{-1}\big)'(1)$.</p>
+          <p>Vedi scheda 6: si trova $x_0=2$, $f'(2)=1/4$, quindi $\big(f^{-1}\big)'(1)=4$.</p>
+
+          <div class="callout danger">
+            <strong>Errore tipico:</strong> calcolare $\dfrac{1}{f'(1)}$ (sbagliato: il punto 1 è sul codominio, non sul dominio).
+          </div>
+        </div>
+      </details>
+    </section>
+
+    <!-- SCHEDA 9 -->
+    <section class="card" id="scheda-9" data-title="9) Esercizi con soluzioni a scomparsa (crescente)">
+      <h2>9) Esercizi con svolgimento a scomparsa (in ordine di difficoltà)</h2>
+      <p class="small">
+        Suggerimento: prima fai <strong>solo i passaggi chiave</strong> (regola usata + 2 righe),
+        poi confronta con lo svolgimento.
+      </p>
+
+      <details>
+        <summary>Livello 1 — (A) $f(x)=7x^5-3x+9$</summary>
+        <div class="sol">
+          <p><strong>Deriva.</strong> $f'(x)=35x^4-3$.</p>
+          <p class="small"><strong>Errore comune:</strong> derivare 9 in 9 (invece è 0).</p>
+        </div>
+      </details>
+
+      <details>
+        <summary>Livello 1 — (B) $f(x)=\sqrt{x}$</summary>
+        <div class="sol">
+          <p>$f'(x)=\dfrac{1}{2\sqrt{x}}$ (per $x>0$).</p>
+          <p class="small"><strong>Errore comune:</strong> dire “vale anche in $x=0$”: no, la derivata non è finita.</p>
+        </div>
+      </details>
+
+      <details>
+        <summary>Livello 2 — (C) $f(x)=\dfrac{1}{x^3}$</summary>
+        <div class="sol">
+          <p>Riscrivi: $f(x)=x^{-3}$ ⇒ $f'(x)=-3x^{-4}=-\dfrac{3}{x^4}$.</p>
+          <p class="small"><strong>Errore comune:</strong> sbagliare l’esponente: $-3-1=-4$.</p>
+        </div>
+      </details>
+
+      <details>
+        <summary>Livello 2 — (D) $f(x)=(3x^2+1)^6$</summary>
+        <div class="sol">
+          <p>Catena: $u=3x^2+1$ ⇒ $f'=6u^5\cdot u' =6(3x^2+1)^5\cdot 6x=36x(3x^2+1)^5$.</p>
+          <p class="small"><strong>Errore comune:</strong> dimenticare $u'(x)=6x$.</p>
+        </div>
+      </details>
+
+      <details>
+        <summary>Livello 3 — (E) $f(x)=(x^2+1)\,e^x$</summary>
+        <div class="sol">
+          <p>Prodotto: $f'=(2x)e^x+(x^2+1)e^x=e^x(2x+x^2+1)$.</p>
+          <p class="small"><strong>Errore comune:</strong> fare $f'=(2x)\cdot e^x$ (manca il secondo addendo).</p>
+        </div>
+      </details>
+
+      <details>
+        <summary>Livello 3 — (F) $f(x)=\dfrac{x^2+1}{x-1}$</summary>
+        <div class="sol">
+          <p>Quoziente: $f'=\dfrac{(2x)(x-1)-(x^2+1)\cdot 1}{(x-1)^2}=\dfrac{2x(x-1)-x^2-1}{(x-1)^2}=\dfrac{x^2-2x-1}{(x-1)^2}$.</p>
+          <p class="small"><strong>Errore comune:</strong> dimenticare il “meno” nella formula $f'g-fg'$.</p>
+        </div>
+      </details>
+
+      <details>
+        <summary>Livello 4 — (G) $f(x)=\sin(2x-1)$</summary>
+        <div class="sol">
+          <p>Catena: $f'=\cos(2x-1)\cdot 2=2\cos(2x-1)$.</p>
+          <p class="small"><strong>Errore comune:</strong> $f'=\cos(2x-1)$ (manca il 2).</p>
+        </div>
+      </details>
+
+      <details>
+        <summary>Livello 4 — (H) $f(x)=\ln(5x^2+1)$</summary>
+        <div class="sol">
+          <p>Catena: $f'=\dfrac{1}{5x^2+1}\cdot 10x=\dfrac{10x}{5x^2+1}$.</p>
+          <p class="small"><strong>Errore comune:</strong> $(\ln u)'=1/u$ (manca $u'$).</p>
+        </div>
+      </details>
+
+      <details>
+        <summary>Livello 5 — (I) Tangente: $f(x)=x^3-3x$ in $x_0=1$</summary>
+        <div class="sol">
+          <p>$f(1)=1-3=-2$.</p>
+          <p>$f'(x)=3x^2-3$ ⇒ $f'(1)=0$.</p>
+          <p>Tangente: $y-(-2)=0(x-1)$ ⇒ <strong>$y=-2$</strong> (orizzontale).</p>
+          <p class="small"><strong>Errore comune:</strong> con $m=0$ scrivere “non esiste la tangente”: invece esiste ed è orizzontale.</p>
+        </div>
+      </details>
+
+      <details>
+        <summary>Livello 5 — (J) Non derivabilità: $f(x)=|x-2|$ in $x=2$</summary>
+        <div class="sol">
+          <p>Per $x>2$, $f(x)=x-2$ ⇒ $f'_+(2)=1$.</p>
+          <p>Per $x<2$, $f(x)=-(x-2)=2-x$ ⇒ $f'_-(2)=-1$.</p>
+          <p>Poiché $f'_+(2)\neq f'_-(2)$ ⇒ <strong>non derivabile in 2</strong>.</p>
+          <p class="small"><strong>Errore comune:</strong> pensare che “è continua quindi derivabile”.</p>
+        </div>
+      </details>
+
+      <details>
+        <summary>Livello 6 — (K) Combinata: $f(x)=\dfrac{(x^2+1)^3}{\sqrt{x}}$</summary>
+        <div class="sol">
+          <p><strong>Idea:</strong> riscrivi come prodotto con potenza: $f(x)=(x^2+1)^3\cdot x^{-1/2}$.</p>
+          <p>
+            Prodotto:
+            $$f'=\Big(3(x^2+1)^2\cdot 2x\Big)x^{-1/2}+(x^2+1)^3\Big(-\tfrac12 x^{-3/2}\Big).$$
+          </p>
+          <p>Puoi raccogliere $(x^2+1)^2 x^{-3/2}$ se vuoi semplificare.</p>
+          <p class="small"><strong>Errore comune:</strong> dimenticare il dominio ($x>0$).</p>
+        </div>
+      </details>
+
+      <details>
+        <summary>Livello 6 — (L) Derivata dell’inversa: $f(x)=x^3+x$ → calcola $\big(f^{-1}\big)'(2)$</summary>
+        <div class="sol">
+          <p>Trova $x_0$ con $x_0^3+x_0=2$. Si vede $x_0=1$.</p>
+          <p>$f'(x)=3x^2+1$ ⇒ $f'(1)=4$.</p>
+          <p>Quindi $\big(f^{-1}\big)'(2)=\dfrac{1}{4}$.</p>
+          <p class="small"><strong>Errore comune:</strong> fare $\dfrac{1}{f'(2)}=\dfrac{1}{13}$ (sbagliato punto).</p>
+        </div>
+      </details>
+    </section>
+
+    <!-- SCHEDA 10 -->
+    <section class="card" id="scheda-10" data-title="10) Errori comuni – checklist (anti-sviste)">
+      <h2>10) Errori comuni – checklist “anti-sviste”</h2>
+
+      <div class="grid two">
+        <div class="callout">
+          <h3>Checklist (prima di consegnare un esercizio)</h3>
+          <ul>
+            <li><strong>Dominio</strong>: il punto è nel dominio? (log, radici, denominatori…)</li>
+            <li><strong>Struttura</strong>: somma? prodotto? quoziente? composizione?</li>
+            <li><strong>Catena</strong>: c’è una funzione “dentro” un’altra? → allora moltiplico per $u'(x)$.</li>
+            <li><strong>Segni</strong>: attenzione ai “meno” (soprattutto trigonometria e potenze negative).</li>
+            <li><strong>Controllo rapido</strong>: posso riscrivere per semplificare? (es. $1/x^3=x^{-3}$)</li>
+          </ul>
+        </div>
+
+        <div class="callout warn">
+          <h3>Tre “miti” da smontare</h3>
+          <ul>
+            <li><strong>Mito 1:</strong> “$\left(\frac{f}{g}\right)'=\frac{f'}{g'}$” → falso: serve la regola del quoziente. ([openstax.org](https://openstax.org/books/calculus-volume-1/pages/3-3-differentiation-rules?utm_source=openai))</li>
+            <li><strong>Mito 2:</strong> “continua ⇒ derivabile” → falso (es. $|x|$).</li>
+            <li><strong>Mito 3:</strong> “metto $h=0$ nel rapporto incrementale” → falso, è un limite.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="hr"></div>
+
+      <div class="callout danger">
+        <h3>Errori “da compito” che costano punti</h3>
+        <ul>
+          <li><strong>Tangente</strong>: usare formula errata o sbagliare $f(x_0)$ (frequentissimo).</li>
+          <li><strong>Semplificazioni</strong>: cancellare addendi (si possono cancellare solo fattori, non somme).</li>
+          <li><strong>Risultato non in forma corretta</strong>: quando richiesto, raccogli e semplifica (ma senza stravolgere).</li>
+        </ul>
+      </div>
+
+      <p class="small">
+        Nota: molte “sviste” tipiche sono legate a regole (catena/prodotto/quoziente) e a semplificazioni frettolose.
+        Una strategia efficace è sottolineare la struttura e usare sostituzioni $u(x)$ prima di derivare.
+      </p>
+    </section>
+
+    <!-- SCHEDA 11 -->
+    <section class="card" id="scheda-11" data-title="11) Risorse online (interattive + teoria)">
+      <h2>11) Risorse online consigliate (per rendere la lezione più completa)</h2>
+
+      <div class="callout">
+        <p>
+          Qui trovi risorse affidabili e utili per attività in classe (visualizzazioni, esempi, applicazioni).
+          Se vuoi, puoi incorporare queste pagine in LMS o assegnarle come compito.
+        </p>
+      </div>
+
+      <h3>Applicazioni / interpretazione come tasso di variazione</h3>
+      <ul>
+        <li>
+          OpenStax – <em>Derivatives as Rates of Change</em> (velocità, accelerazione, crescita popolazioni, marginali):<br/>
+          <span class="mono">https://openstax.org/books/calculus-volume-1/pages/3-4-derivatives-as-rates-of-change</span> ([openstax.org](https://openstax.org/books/calculus-volume-1/pages/3-4-derivatives-as-rates-of-change?utm_source=openai))
+        </li>
+      </ul>
+
+      <h3>Regole di derivazione (catena, prodotto, quoziente)</h3>
+      <ul>
+        <li>
+          OpenStax – <em>Differentiation Rules</em>:<br/>
+          <span class="mono">https://openstax.org/books/calculus-volume-1/pages/3-3-differentiation-rules</span> ([openstax.org](https://openstax.org/books/calculus-volume-1/pages/3-3-differentiation-rules?utm_source=openai))
+        </li>
+        <li>
+          OpenStax – <em>The Chain Rule</em>:<br/>
+          <span class="mono">https://openstax.org/books/calculus-volume-1/pages/3-6-the-chain-rule</span> ([openstax.org](https://openstax.org/books/calculus-volume-1/pages/3-6-the-chain-rule?utm_source=openai))
+        </li>
+      </ul>
+
+      <h3>Derivata della funzione inversa</h3>
+      <ul>
+        <li>
+          OpenStax – <em>Derivatives of Inverse Functions</em>:<br/>
+          <span class="mono">https://openstax.org/books/calculus-volume-1/pages/3-7-derivatives-of-inverse-functions</span> ([openstax.org](https://openstax.org/books/calculus-volume-1/pages/3-7-derivatives-of-inverse-functions?utm_source=openai))
+        </li>
+      </ul>
+
+      <h3>Applet (GeoGebra) per visualizzare tangente e derivata</h3>
+      <ul>
+        <li>
+          GeoGebra – <em>Derivative Applet</em> (muovi la tangente, mostra $f'(x)$):<br/>
+          <span class="mono">https://www.geogebra.org/m/NNnd6y4H</span> ([geogebra.org](https://www.geogebra.org/m/NNnd6y4H?utm_source=openai))
+        </li>
+        <li>
+          GeoGebra – <em>Tangent Lines to Basic Functions</em>:<br/>
+          <span class="mono">https://www.geogebra.org/m/OUT4LiDw</span> ([geogebra.org](https://www.geogebra.org/m/OUT4LiDw?utm_source=openai))
+        </li>
+        <li>
+          Math Insight – applet: funzione e derivata insieme:<br/>
+          <span class="mono">https://mathinsight.org/applet/derivative_function</span> ([mathinsight.org](https://mathinsight.org/applet/derivative_function?utm_source=openai))
+        </li>
+      </ul>
+
+      <div class="callout warn">
+        <strong>Attività pronta (10–15 min) con GeoGebra:</strong>
+        <ol>
+          <li>Inserisci una funzione (es. $x^2$, $x^3$, $\sin x$, $e^x$).</li>
+          <li>Muovi il punto: descrivi quando la tangente è crescente/decrescente/orizzontale.</li>
+          <li>Collega: segno di $f'(x)$ ↔ monotonia (anticipazione dello studio di funzione).</li>
+        </ol>
+      </div>
+
+      <div class="callout">
+        <h3>Crediti e fonti (solo per riferimenti, non sono “copiate” le pagine)</h3>
+        <p class="small">
+          In questo file i contenuti teorici sono stati riscritti e organizzati in modo originale; i link sopra servono come
+          approfondimento e per laboratori interattivi. Definizioni generali: derivative, tangent e difference quotient. ([en.wikipedia.org](https://en.wikipedia.org/wiki/Derivative?utm_source=openai))
+        </p>
+      </div>
+    </section>
+
+  </div>
+</main>
+
+<script>
+  // ====== NAV / SCHEDA SWITCH ======
+  const cards = Array.from(document.querySelectorAll('.card'));
+  const nav = document.getElementById('navChips');
+
+  function showCard(id){
+    cards.forEach(c => c.classList.toggle('active', c.id === id));
+    Array.from(nav.querySelectorAll('.chip')).forEach(ch => {
+      ch.setAttribute('aria-current', ch.dataset.target === id ? 'true' : 'false');
+    });
+    // scroll top area
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  cards.forEach((c, idx) => {
+    const btn = document.createElement('button');
+    btn.className = 'chip';
+    btn.textContent = c.dataset.title || `Scheda ${idx+1}`;
+    btn.dataset.target = c.id;
+    btn.setAttribute('aria-current', idx===0 ? 'true' : 'false');
+    btn.addEventListener('click', () => showCard(c.id));
+    nav.appendChild(btn);
+  });
+
+  // ====== READABILITY MODE ======
+  const btnReadable = document.getElementById('btnReadable');
+  btnReadable.addEventListener('click', () => {
+    document.body.classList.toggle('readable');
+    btnReadable.textContent = document.body.classList.contains('readable')
+      ? 'Modalità standard'
+      : 'Modalità alta leggibilità';
+  });
+
+  // ====== QUIZ HANDLERS ======
+  function findQuizRoot(el){
+    return el.closest('.quiz');
+  }
+  window.checkQuiz = function(btn){
+    const quiz = findQuizRoot(btn);
+    const correct = quiz.dataset.answer;
+    const name = quiz.querySelector('input[type="radio"]')?.name;
+    const chosen = quiz.querySelector(`input[name="${name}"]:checked`)?.value;
+    const out = quiz.querySelector('.result');
+    if(!chosen){
+      out.className = 'result bad';
+      out.textContent = 'Seleziona una risposta.';
+      return;
+    }
+    if(chosen === correct){
+      out.className = 'result ok';
+      out.textContent = 'Corretto.';
+    } else {
+      out.className = 'result bad';
+      out.textContent = 'Non corretto. Riguarda la definizione/regola e riprova.';
+    }
+  }
+
+  window.resetQuiz = function(btn){
+    const quiz = findQuizRoot(btn);
+    quiz.querySelectorAll('input[type="radio"]').forEach(r => r.checked = false);
+    const out = quiz.querySelector('.result');
+    out.className = 'result';
+    out.textContent = '';
+  }
+</script>
+</body>
+</html>

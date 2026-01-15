@@ -1,0 +1,1535 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Le Derivate - Guida Completa per la Classe Quarta</title>
+    
+    <!-- Configurazione MathJax -->
+    <script>
+    MathJax = {
+        tex: {
+            inlineMath: [['$', '$'], ['\\(', '\\)']],
+            displayMath: [['$$', '$$'], ['\\[', '\\]']],
+            processEscapes: true,
+            processEnvironments: true
+        },
+        options: {
+            skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre']
+        }
+    };
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 20px;
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        h1 {
+            text-align: center;
+            color: white;
+            margin-bottom: 30px;
+            font-size: 2.5em;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+        
+        .tabs {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 20px;
+            justify-content: center;
+        }
+        
+        .tab-button {
+            background: white;
+            border: none;
+            padding: 15px 25px;
+            cursor: pointer;
+            border-radius: 10px 10px 0 0;
+            font-size: 1em;
+            font-weight: bold;
+            transition: all 0.3s;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        
+        .tab-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 12px rgba(0,0,0,0.2);
+        }
+        
+        .tab-button.active {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+        }
+        
+        .tab-content {
+            display: none;
+            background: white;
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            animation: fadeIn 0.5s;
+        }
+        
+        .tab-content.active {
+            display: block;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        h2 {
+            color: #667eea;
+            margin-top: 30px;
+            margin-bottom: 15px;
+            border-bottom: 3px solid #667eea;
+            padding-bottom: 10px;
+        }
+        
+        h3 {
+            color: #764ba2;
+            margin-top: 20px;
+            margin-bottom: 10px;
+        }
+        
+        .esempio {
+            background: #f0f7ff;
+            border-left: 4px solid #667eea;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 5px;
+        }
+        
+        .attenzione {
+            background: #fff3cd;
+            border-left: 4px solid #ffc107;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 5px;
+        }
+        
+        .definizione {
+            background: #e8f5e9;
+            border-left: 4px solid #4caf50;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 5px;
+        }
+        
+        .errore-comune {
+            background: #ffebee;
+            border-left: 4px solid #f44336;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 5px;
+        }
+        
+        .applicazione {
+            background: #f3e5f5;
+            border: 2px solid #9c27b0;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 10px;
+        }
+        
+        .esercizio {
+            background: #fff;
+            border: 2px solid #667eea;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 10px;
+        }
+        
+        .soluzione {
+            display: none;
+            background: #f8f9fa;
+            padding: 15px;
+            margin-top: 15px;
+            border-radius: 5px;
+            border: 1px dashed #667eea;
+        }
+        
+        .toggle-btn {
+            background: #667eea;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            cursor: pointer;
+            border-radius: 5px;
+            font-weight: bold;
+            transition: all 0.3s;
+            margin-top: 10px;
+        }
+        
+        .toggle-btn:hover {
+            background: #764ba2;
+            transform: scale(1.05);
+        }
+        
+        .formula-box {
+            background: #fff9e6;
+            border: 2px solid #ff9800;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 10px;
+            text-align: center;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+        
+        th, td {
+            border: 1px solid #ddd;
+            padding: 12px;
+            text-align: left;
+        }
+        
+        th {
+            background: #667eea;
+            color: white;
+        }
+        
+        tr:nth-child(even) {
+            background: #f2f2f2;
+        }
+        
+        .icon {
+            display: inline-block;
+            margin-right: 10px;
+        }
+        
+        ul, ol {
+            margin-left: 30px;
+            margin-top: 10px;
+            margin-bottom: 10px;
+        }
+        
+        li {
+            margin: 8px 0;
+        }
+        
+        .difficolta {
+            display: inline-block;
+            padding: 5px 10px;
+            border-radius: 5px;
+            font-size: 0.9em;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+        
+        .facile {
+            background: #d4edda;
+            color: #155724;
+        }
+        
+        .medio {
+            background: #fff3cd;
+            color: #856404;
+        }
+        
+        .difficile {
+            background: #f8d7da;
+            color: #721c24;
+        }
+        
+        .video-container {
+            position: relative;
+            padding-bottom: 56.25%;
+            height: 0;
+            overflow: hidden;
+            margin: 20px 0;
+            border-radius: 10px;
+        }
+        
+        @media (max-width: 768px) {
+            .tabs {
+                flex-direction: column;
+            }
+            
+            .tab-button {
+                width: 100%;
+            }
+            
+            .tab-content {
+                padding: 20px;
+            }
+            
+            h1 {
+                font-size: 1.8em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>📊 Le Derivate: Guida Completa 📈</h1>
+        
+        <div class="tabs">
+            <button class="tab-button active" onclick="openTab(event, 'motivazione')">🎯 Perché le Derivate?</button>
+            <button class="tab-button" onclick="openTab(event, 'teoria1')">📚 Concetti Base</button>
+            <button class="tab-button" onclick="openTab(event, 'teoria2')">🔢 Calcolo Derivate</button>
+            <button class="tab-button" onclick="openTab(event, 'teoria3')">📊 Teoremi</button>
+            <button class="tab-button" onclick="openTab(event, 'guidati')">👨‍🏫 Esercizi Guidati</button>
+            <button class="tab-button" onclick="openTab(event, 'esercizi')">✍️ Esercizi da Svolgere</button>
+            <button class="tab-button" onclick="openTab(event, 'errori')">⚠️ Errori Comuni</button>
+        </div>
+
+        <!-- SCHEDA 1: MOTIVAZIONE E APPLICAZIONI -->
+        <div id="motivazione" class="tab-content active">
+            <h2>🎯 Perché Studiare le Derivate?</h2>
+            
+            <p><strong>Le derivate non sono solo formule astratte!</strong> Sono uno strumento potentissimo che ci permette di capire come cambiano le cose intorno a noi. Ogni volta che parliamo di <em>velocità</em>, <em>accelerazione</em>, <em>crescita</em>, o <em>ottimizzazione</em>, stiamo usando le derivate!</p>
+            
+            <div class="definizione">
+                <h3>💡 In parole semplici...</h3>
+                <p>La derivata misura <strong>quanto velocemente cambia una grandezza rispetto a un'altra</strong>. È come chiedere: "Se faccio un piccolo passo avanti, di quanto si alza o si abbassa la funzione?"</p>
+            </div>
+
+            <h2>🌍 Applicazioni nel Mondo Reale</h2>
+
+            <div class="applicazione">
+                <h3>🚗 1. FISICA - Movimento e Velocità</h3>
+                <p><strong>Situazione:</strong> Un'auto si muove lungo una strada. La sua posizione in funzione del tempo è descritta da $s(t)$.</p>
+                <ul>
+                    <li><strong>Velocità:</strong> $v(t) = s'(t)$ - La derivata prima della posizione ci dice quanto veloce sta andando l'auto!</li>
+                    <li><strong>Accelerazione:</strong> $a(t) = v'(t) = s''(t)$ - La derivata della velocità ci dice se l'auto sta accelerando o frenando!</li>
+                </ul>
+                <div class="esempio">
+                    <strong>Esempio concreto:</strong> Se $s(t) = 5t^2 + 10t$ (metri), allora:
+                    <ul>
+                        <li>Velocità: $v(t) = 10t + 10$ m/s</li>
+                        <li>Accelerazione: $a(t) = 10$ m/s²</li>
+                    </ul>
+                    Al tempo $t=2$ secondi, l'auto viaggia a $v(2) = 30$ m/s!
+                </div>
+            </div>
+
+            <div class="applicazione">
+                <h3>💰 2. ECONOMIA - Massimizzare i Profitti</h3>
+                <p><strong>Situazione:</strong> Un'azienda vuole sapere quanti prodotti vendere per massimizzare il profitto.</p>
+                <p>Se $P(x)$ è la funzione profitto, il massimo si trova dove $P'(x) = 0$!</p>
+                <div class="esempio">
+                    <strong>Caso reale:</strong> Un'azienda ha profitto $P(x) = -2x^2 + 100x - 500$ euro (dove $x$ è il numero di unità vendute).
+                    <ul>
+                        <li>Derivata: $P'(x) = -4x + 100$</li>
+                        <li>Punto critico: $-4x + 100 = 0 \Rightarrow x = 25$</li>
+                        <li><strong>Risultato:</strong> Vendendo 25 unità si massimizza il profitto!</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="applicazione">
+                <h3>🧬 3. BIOLOGIA - Crescita di Popolazioni</h3>
+                <p><strong>Situazione:</strong> Vogliamo studiare come cresce una popolazione di batteri.</p>
+                <p>Se $N(t)$ è il numero di batteri al tempo $t$, la derivata $N'(t)$ ci dice la <em>velocità di crescita</em> della popolazione.</p>
+                <div class="esempio">
+                    <strong>Modello esponenziale:</strong> $N(t) = N_0 e^{kt}$
+                    <ul>
+                        <li>Derivata: $N'(t) = kN_0 e^{kt} = kN(t)$</li>
+                        <li><strong>Interpretazione:</strong> La velocità di crescita è proporzionale al numero di batteri presenti!</li>
+                        <li>Se $k > 0$ la popolazione cresce, se $k < 0$ decresce</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="applicazione">
+                <h3>🏗️ 4. INGEGNERIA - Ottimizzazione di Strutture</h3>
+                <p><strong>Problema:</strong> Vogliamo costruire una scatola con il massimo volume usando una lamiera quadrata.</p>
+                <div class="esempio">
+                    <p>Data una lamiera quadrata di lato $L$, tagliamo un quadrato di lato $x$ da ogni angolo e pieghiamo i bordi.</p>
+                    <ul>
+                        <li>Volume: $V(x) = x(L-2x)^2$</li>
+                        <li>Derivata: $V'(x) = (L-2x)^2 - 4x(L-2x)$</li>
+                        <li>Troviamo il massimo ponendo $V'(x) = 0$</li>
+                        <li><strong>Risultato:</strong> $x = \frac{L}{6}$ per massimizzare il volume!</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="applicazione">
+                <h3>🏥 5. MEDICINA - Dosaggio dei Farmaci</h3>
+                <p><strong>Situazione:</strong> La concentrazione di un farmaco nel sangue varia nel tempo.</p>
+                <p>Se $C(t)$ è la concentrazione al tempo $t$, la derivata $C'(t)$ indica se il farmaco è in fase di assorbimento ($C'(t) > 0$) o eliminazione ($C'(t) < 0$).</p>
+                <div class="esempio">
+                    <strong>Esempio:</strong> $C(t) = \frac{t}{t^2 + 1}$ mg/L
+                    <ul>
+                        <li>Il picco di concentrazione si trova dove $C'(t) = 0$</li>
+                        <li>Questo aiuta i medici a determinare il momento migliore per somministrare una nuova dose!</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="applicazione">
+                <h3>🌡️ 6. METEOROLOGIA - Variazioni di Temperatura</h3>
+                <p><strong>Situazione:</strong> La temperatura $T(t)$ cambia durante il giorno.</p>
+                <ul>
+                    <li>$T'(t) > 0$: temperatura in aumento</li>
+                    <li>$T'(t) < 0$: temperatura in diminuzione</li>
+                    <li>$T'(t) = 0$: temperatura massima o minima</li>
+                </ul>
+            </div>
+
+            <div class="applicazione">
+                <h3>🤖 7. INTELLIGENZA ARTIFICIALE - Machine Learning</h3>
+                <p><strong>Sapevi che...</strong> Gli algoritmi di machine learning (come ChatGPT!) usano le derivate per "imparare"!</p>
+                <p>Il metodo della <em>discesa del gradiente</em> usa le derivate per trovare la configurazione migliore di una rete neurale, minimizzando l'errore.</p>
+            </div>
+
+            <h2>🎓 Conclusione</h2>
+            <div class="definizione">
+                <p><strong>Le derivate sono ovunque!</strong> Dalla previsione del meteo alla progettazione di automobili, dalla medicina all'economia, le derivate ci permettono di:</p>
+                <ul>
+                    <li>✅ Prevedere come cambiano le cose</li>
+                    <li>✅ Trovare valori ottimali (massimi e minimi)</li>
+                    <li>✅ Capire la velocità di cambiamento</li>
+                    <li>✅ Modellare fenomeni complessi</li>
+                </ul>
+                <p><strong>Non state solo studiando matematica, state imparando a leggere il linguaggio del cambiamento!</strong> 🚀</p>
+            </div>
+        </div>
+
+        <!-- SCHEDA 2: TEORIA BASE -->
+        <div id="teoria1" class="tab-content">
+            <h2>📚 Concetti Fondamentali</h2>
+            
+            <h3>1. Il Problema della Tangente</h3>
+            <div class="definizione">
+                <p>Tutto nasce da una domanda: <strong>come troviamo la retta tangente a una curva in un punto?</strong></p>
+                <p>Per le curve semplici (circonferenze, parabole) possiamo usare metodi geometrici, ma per curve più complesse come $y = e^x$ o $y = \sin(x)$ serve un metodo generale.</p>
+            </div>
+
+            <h3>2. Il Rapporto Incrementale</h3>
+            <div class="formula-box">
+                <p><strong>Definizione:</strong> Dati due punti $A(c, f(c))$ e $B(c+h, f(c+h))$ sul grafico di $f$, il <strong>rapporto incrementale</strong> è:</p>
+                $$\frac{\Delta y}{\Delta x} = \frac{f(c+h) - f(c)}{h}$$
+                <p>Questo rappresenta il <strong>coefficiente angolare della retta secante</strong> che passa per $A$ e $B$.</p>
+            </div>
+
+            <div class="esempio">
+                <h4>🔍 Interpretazione Geometrica</h4>
+                <p>Immagina di "zoomare" sempre di più sul punto $A$: il punto $B$ si avvicina ad $A$ (cioè $h \to 0$), e la retta secante diventa sempre più simile alla tangente!</p>
+            </div>
+
+            <h3>3. La Derivata</h3>
+            <div class="formula-box">
+                <p><strong>Definizione:</strong> La <strong>derivata</strong> di $f$ nel punto $c$ è:</p>
+                $$f'(c) = \lim_{h \to 0} \frac{f(c+h) - f(c)}{h}$$
+                <p>Se questo limite esiste ed è finito, la funzione è <strong>derivabile</strong> in $c$.</p>
+            </div>
+
+            <div class="definizione">
+                <h4>📌 Significato Geometrico</h4>
+                <p>$f'(c)$ è il <strong>coefficiente angolare della retta tangente</strong> al grafico di $f$ nel punto di ascissa $c$.</p>
+                <p><strong>Equazione della tangente:</strong> $y - f(c) = f'(c)(x - c)$</p>
+            </div>
+
+            <div class="definizione">
+                <h4>📌 Significato Fisico</h4>
+                <p>$f'(c)$ rappresenta la <strong>velocità istantanea di variazione</strong> di $f$ nel punto $c$.</p>
+                <ul>
+                    <li>Se $f(t)$ è la posizione, allora $f'(t)$ è la velocità</li>
+                    <li>Se $f(x)$ è il costo, allora $f'(x)$ è il costo marginale</li>
+                </ul>
+            </div>
+
+            <h3>4. La Funzione Derivata</h3>
+            <div class="definizione">
+                <p>Se calcoliamo la derivata in ogni punto $x$ del dominio, otteniamo una nuova funzione chiamata <strong>funzione derivata</strong>:</p>
+                $$f'(x) = \lim_{h \to 0} \frac{f(x+h) - f(x)}{h}$$
+                <p><strong>Notazioni:</strong> $f'(x)$, $\frac{df}{dx}$, $Df(x)$, $\dot{f}$ (in fisica)</p>
+            </div>
+
+            <div class="esempio">
+                <h4>📝 Esempio: Derivata di $f(x) = x^2$</h4>
+                $$f'(x) = \lim_{h \to 0} \frac{(x+h)^2 - x^2}{h} = \lim_{h \to 0} \frac{x^2 + 2xh + h^2 - x^2}{h}$$
+                $$= \lim_{h \to 0} \frac{2xh + h^2}{h} = \lim_{h \to 0} (2x + h) = 2x$$
+                <p><strong>Risultato:</strong> Se $f(x) = x^2$, allora $f'(x) = 2x$ ✅</p>
+            </div>
+
+            <h3>5. Derivabilità e Continuità</h3>
+            <div class="attenzione">
+                <h4>⚠️ Teorema Importante</h4>
+                <p><strong>Se $f$ è derivabile in $x_0$, allora $f$ è continua in $x_0$.</strong></p>
+                <p><strong>ATTENZIONE:</strong> Il contrario NON è vero! Una funzione può essere continua ma non derivabile.</p>
+            </div>
+
+            <div class="esempio">
+                <h4>Esempio: $f(x) = |x|$</h4>
+                <p>Questa funzione è continua in $x=0$, ma NON è derivabile in $x=0$ perché:</p>
+                <ul>
+                    <li>Derivata sinistra: $\lim_{h \to 0^-} \frac{|h| - 0}{h} = \lim_{h \to 0^-} \frac{-h}{h} = -1$</li>
+                    <li>Derivata destra: $\lim_{h \to 0^+} \frac{|h| - 0}{h} = \lim_{h \to 0^+} \frac{h}{h} = 1$</li>
+                </ul>
+                <p>Le derivate destra e sinistra sono diverse! ⚠️ Punto angoloso!</p>
+            </div>
+
+            <h3>6. Punti di Non Derivabilità</h3>
+            <div class="definizione">
+                <p>Una funzione può NON essere derivabile in un punto per tre motivi:</p>
+                <ol>
+                    <li><strong>Punto angoloso:</strong> Le derivate destra e sinistra esistono ma sono diverse (es: $|x|$ in $x=0$)</li>
+                    <li><strong>Cuspide:</strong> Le derivate destra e sinistra sono infinite e di segno opposto (es: $\sqrt[3]{x^2}$ in $x=0$)</li>
+                    <li><strong>Punto a tangente verticale:</strong> Le derivate destra e sinistra sono entrambe $+\infty$ o $-\infty$ (es: $\sqrt[3]{x}$ in $x=0$)</li>
+                </ol>
+            </div>
+
+            <h3>7. Punti Stazionari</h3>
+            <div class="definizione">
+                <p>Un punto $x_0$ si dice <strong>stazionario</strong> (o <strong>a tangente orizzontale</strong>) se:</p>
+                $$f'(x_0) = 0$$
+                <p>In questi punti la tangente è orizzontale e potrebbero essere punti di massimo, minimo o flesso!</p>
+            </div>
+        </div>
+
+        <!-- SCHEDA 3: CALCOLO DERIVATE -->
+        <div id="teoria2" class="tab-content">
+            <h2>🔢 Calcolo delle Derivate</h2>
+            
+            <h3>1. Derivate Fondamentali</h3>
+            <div class="formula-box">
+                <table>
+                    <tr>
+                        <th>Funzione</th>
+                        <th>Derivata</th>
+                        <th>Note</th>
+                    </tr>
+                    <tr>
+                        <td>$k$ (costante)</td>
+                        <td>$0$</td>
+                        <td>La derivata di una costante è sempre zero!</td>
+                    </tr>
+                    <tr>
+                        <td>$x$</td>
+                        <td>$1$</td>
+                        <td>-</td>
+                    </tr>
+                    <tr>
+                        <td>$x^n$</td>
+                        <td>$nx^{n-1}$</td>
+                        <td>Valida per ogni $n \in \mathbb{R}$</td>
+                    </tr>
+                    <tr>
+                        <td>$\sqrt{x}$</td>
+                        <td>$\frac{1}{2\sqrt{x}}$</td>
+                        <td>Solo per $x > 0$</td>
+                    </tr>
+                    <tr>
+                        <td>$e^x$</td>
+                        <td>$e^x$</td>
+                        <td>L'esponenziale è la sua stessa derivata!</td>
+                    </tr>
+                    <tr>
+                        <td>$a^x$</td>
+                        <td>$a^x \ln(a)$</td>
+                        <td>Con $a > 0, a \neq 1$</td>
+                    </tr>
+                    <tr>
+                        <td>$\ln(x)$</td>
+                        <td>$\frac{1}{x}$</td>
+                        <td>Solo per $x > 0$</td>
+                    </tr>
+                    <tr>
+                        <td>$\log_a(x)$</td>
+                        <td>$\frac{1}{x \ln(a)}$</td>
+                        <td>Con $a > 0, a \neq 1$</td>
+                    </tr>
+                    <tr>
+                        <td>$\sin(x)$</td>
+                        <td>$\cos(x)$</td>
+                        <td>-</td>
+                    </tr>
+                    <tr>
+                        <td>$\cos(x)$</td>
+                        <td>$-\sin(x)$</td>
+                        <td>Attenzione al segno meno!</td>
+                    </tr>
+                    <tr>
+                        <td>$\tan(x)$</td>
+                        <td>$\frac{1}{\cos^2(x)} = 1 + \tan^2(x)$</td>
+                        <td>Per $x \neq \frac{\pi}{2} + k\pi$</td>
+                    </tr>
+                    <tr>
+                        <td>$\arcsin(x)$</td>
+                        <td>$\frac{1}{\sqrt{1-x^2}}$</td>
+                        <td>Per $-1 < x < 1$</td>
+                    </tr>
+                    <tr>
+                        <td>$\arccos(x)$</td>
+                        <td>$-\frac{1}{\sqrt{1-x^2}}$</td>
+                        <td>Per $-1 < x < 1$</td>
+                    </tr>
+                    <tr>
+                        <td>$\arctan(x)$</td>
+                        <td>$\frac{1}{1+x^2}$</td>
+                        <td>-</td>
+                    </tr>
+                </table>
+            </div>
+
+            <h3>2. Regole di Derivazione</h3>
+            
+            <div class="formula-box">
+                <h4>📌 Linearità</h4>
+                $$D[k \cdot f(x)] = k \cdot f'(x)$$
+                $$D[f(x) + g(x)] = f'(x) + g'(x)$$
+                <p>La derivata della somma è la somma delle derivate! ✅</p>
+            </div>
+
+            <div class="formula-box">
+                <h4>📌 Derivata del Prodotto</h4>
+                $$D[f(x) \cdot g(x)] = f'(x) \cdot g(x) + f(x) \cdot g'(x)$$
+                <p><strong>In parole:</strong> "derivata del primo per il secondo + primo per derivata del secondo"</p>
+            </div>
+
+            <div class="esempio">
+                <h4>Esempio: $y = x^2 \sin(x)$</h4>
+                $$y' = (x^2)' \sin(x) + x^2 (\sin(x))' = 2x \sin(x) + x^2 \cos(x)$$
+            </div>
+
+            <div class="formula-box">
+                <h4>📌 Derivata del Quoziente</h4>
+                $$D\left[\frac{f(x)}{g(x)}\right] = \frac{f'(x) \cdot g(x) - f(x) \cdot g'(x)}{[g(x)]^2}$$
+                <p><strong>In parole:</strong> "derivata sopra per sotto meno sopra per derivata sotto, tutto fratto sotto al quadrato"</p>
+            </div>
+
+            <div class="esempio">
+                <h4>Esempio: $y = \frac{x^2}{x+1}$</h4>
+                $$y' = \frac{2x(x+1) - x^2 \cdot 1}{(x+1)^2} = \frac{2x^2 + 2x - x^2}{(x+1)^2} = \frac{x^2 + 2x}{(x+1)^2}$$
+            </div>
+
+            <div class="formula-box">
+                <h4>📌 Derivata della Funzione Composta (Regola della Catena)</h4>
+                $$D[f(g(x))] = f'(g(x)) \cdot g'(x)$$
+                <p><strong>In parole:</strong> "derivata della funzione esterna (calcolata in quella interna) per derivata della funzione interna"</p>
+            </div>
+
+            <div class="esempio">
+                <h4>Esempio 1: $y = \sin(3x^2)$</h4>
+                <p>Funzione esterna: $f(t) = \sin(t)$ con $f'(t) = \cos(t)$</p>
+                <p>Funzione interna: $g(x) = 3x^2$ con $g'(x) = 6x$</p>
+                $$y' = \cos(3x^2) \cdot 6x = 6x\cos(3x^2)$$
+            </div>
+
+            <div class="esempio">
+                <h4>Esempio 2: $y = e^{x^2+1}$</h4>
+                $$y' = e^{x^2+1} \cdot (x^2+1)' = e^{x^2+1} \cdot 2x = 2xe^{x^2+1}$$
+            </div>
+
+            <div class="esempio">
+                <h4>Esempio 3: $y = \ln(\sin(x))$</h4>
+                $$y' = \frac{1}{\sin(x)} \cdot \cos(x) = \frac{\cos(x)}{\sin(x)} = \cot(x)$$
+            </div>
+
+            <h3>3. Casi Particolari</h3>
+
+            <div class="formula-box">
+                <h4>📌 Funzione Elevata a Funzione: $y = [f(x)]^{g(x)}$</h4>
+                <p><strong>Metodo:</strong> Usa i logaritmi!</p>
+                <ol>
+                    <li>$\ln(y) = g(x) \ln(f(x))$</li>
+                    <li>Deriva entrambi i membri rispetto a $x$</li>
+                    <li>$\frac{y'}{y} = g'(x)\ln(f(x)) + g(x)\frac{f'(x)}{f(x)}$</li>
+                    <li>$y' = y \left[g'(x)\ln(f(x)) + g(x)\frac{f'(x)}{f(x)}\right]$</li>
+                </ol>
+            </div>
+
+            <div class="esempio">
+                <h4>Esempio: $y = x^x$</h4>
+                $$\ln(y) = x\ln(x)$$
+                $$\frac{y'}{y} = \ln(x) + x \cdot \frac{1}{x} = \ln(x) + 1$$
+                $$y' = x^x[\ln(x) + 1]$$
+            </div>
+
+            <div class="formula-box">
+                <h4>📌 Derivata di $[f(x)]^n$</h4>
+                $$D[f(x)]^n = n[f(x)]^{n-1} \cdot f'(x)$$
+                <p>Usa la regola della catena con funzione esterna $t^n$</p>
+            </div>
+
+            <div class="esempio">
+                <h4>Esempio: $y = (3x^2 + 5x - 1)^{10}$</h4>
+                $$y' = 10(3x^2 + 5x - 1)^9 \cdot (6x + 5)$$
+            </div>
+        </div>
+
+        <!-- SCHEDA 4: TEOREMI -->
+        <div id="teoria3" class="tab-content">
+            <h2>📊 Teoremi sulle Derivate</h2>
+            
+            <h3>1. Teorema di Fermat</h3>
+            <div class="definizione">
+                <p><strong>Enunciato:</strong> Se $f$ ha un massimo o minimo relativo in $x_0$ e $f$ è derivabile in $x_0$, allora:</p>
+                $$f'(x_0) = 0$$
+                <p><strong>ATTENZIONE:</strong> Il contrario NON è sempre vero! Se $f'(x_0) = 0$ non è detto che $x_0$ sia un massimo o minimo (potrebbe essere un flesso!).</p>
+            </div>
+
+            <h3>2. Teorema di Rolle</h3>
+            <div class="definizione">
+                <p><strong>Ipotesi:</strong></p>
+                <ul>
+                    <li>$f$ continua in $[a,b]$</li>
+                    <li>$f$ derivabile in $(a,b)$</li>
+                    <li>$f(a) = f(b)$</li>
+                </ul>
+                <p><strong>Tesi:</strong> Esiste almeno un punto $c \in (a,b)$ tale che $f'(c) = 0$</p>
+                <p><strong>Interpretazione:</strong> Se una funzione parte e arriva allo stesso valore, da qualche parte nel mezzo deve avere tangente orizzontale!</p>
+            </div>
+
+            <h3>3. Teorema di Lagrange (del Valor Medio)</h3>
+            <div class="definizione">
+                <p><strong>Ipotesi:</strong></p>
+                <ul>
+                    <li>$f$ continua in $[a,b]$</li>
+                    <li>$f$ derivabile in $(a,b)$</li>
+                </ul>
+                <p><strong>Tesi:</strong> Esiste almeno un punto $c \in (a,b)$ tale che:</p>
+                $$f'(c) = \frac{f(b) - f(a)}{b - a}$$
+                <p><strong>Interpretazione:</strong> Esiste un punto in cui la tangente è parallela alla secante passante per gli estremi!</p>
+            </div>
+
+            <h3>4. Studio di Funzione con le Derivate</h3>
+            
+            <div class="formula-box">
+                <h4>📈 Studio della Derivata Prima</h4>
+                <table>
+                    <tr>
+                        <th>Condizione</th>
+                        <th>Conseguenza</th>
+                    </tr>
+                    <tr>
+                        <td>$f'(x) > 0$ in $(a,b)$</td>
+                        <td>$f$ è <strong>crescente</strong> in $(a,b)$</td>
+                    </tr>
+                    <tr>
+                        <td>$f'(x) < 0$ in $(a,b)$</td>
+                        <td>$f$ è <strong>decrescente</strong> in $(a,b)$</td>
+                    </tr>
+                    <tr>
+                        <td>$f'(x_0) = 0$ e $f'$ cambia segno in $x_0$</td>
+                        <td>$x_0$ è un punto di <strong>massimo o minimo</strong></td>
+                    </tr>
+                    <tr>
+                        <td>$f'$ passa da positiva a negativa in $x_0$</td>
+                        <td>$x_0$ è un punto di <strong>MASSIMO</strong> 📈</td>
+                    </tr>
+                    <tr>
+                        <td>$f'$ passa da negativa a positiva in $x_0$</td>
+                        <td>$x_0$ è un punto di <strong>MINIMO</strong> 📉</td>
+                    </tr>
+                </table>
+            </div>
+
+            <div class="formula-box">
+                <h4>📊 Studio della Derivata Seconda</h4>
+                <table>
+                    <tr>
+                        <th>Condizione</th>
+                        <th>Conseguenza</th>
+                    </tr>
+                    <tr>
+                        <td>$f''(x) > 0$ in $(a,b)$</td>
+                        <td>$f$ è <strong>concava verso l'alto</strong> (convessa) in $(a,b)$ 😊</td>
+                    </tr>
+                    <tr>
+                        <td>$f''(x) < 0$ in $(a,b)$</td>
+                        <td>$f$ è <strong>concava verso il basso</strong> in $(a,b)$ 🙁</td>
+                    </tr>
+                    <tr>
+                        <td>$f''(x_0) = 0$ e $f''$ cambia segno in $x_0$</td>
+                        <td>$x_0$ è un punto di <strong>flesso</strong></td>
+                    </tr>
+                </table>
+            </div>
+
+            <div class="attenzione">
+                <h4>⚠️ Test della Derivata Seconda per Massimi e Minimi</h4>
+                <p>Se $f'(x_0) = 0$, allora:</p>
+                <ul>
+                    <li>Se $f''(x_0) > 0$ → $x_0$ è un <strong>MINIMO</strong> (concavità verso l'alto)</li>
+                    <li>Se $f''(x_0) < 0$ → $x_0$ è un <strong>MASSIMO</strong> (concavità verso il basso)</li>
+                    <li>Se $f''(x_0) = 0$ → <strong>CASO DUBBIO</strong> (serve studiare il segno di $f'$)</li>
+                </ul>
+            </div>
+
+            <div class="esempio">
+                <h4>📝 Esempio Completo: Studio di $f(x) = x^3 - 3x$</h4>
+                <p><strong>Passo 1:</strong> Derivata prima</p>
+                $$f'(x) = 3x^2 - 3 = 3(x^2 - 1) = 3(x-1)(x+1)$$
+                <p>Punti stazionari: $x = -1$ e $x = 1$</p>
+                
+                <p><strong>Passo 2:</strong> Studio del segno di $f'(x)$</p>
+                <ul>
+                    <li>$x < -1$: $f'(x) > 0$ → $f$ crescente</li>
+                    <li>$-1 < x < 1$: $f'(x) < 0$ → $f$ decrescente</li>
+                    <li>$x > 1$: $f'(x) > 0$ → $f$ crescente</li>
+                </ul>
+                <p><strong>Conclusione:</strong> $x = -1$ è un MASSIMO, $x = 1$ è un MINIMO</p>
+                
+                <p><strong>Passo 3:</strong> Derivata seconda</p>
+                $$f''(x) = 6x$$
+                <ul>
+                    <li>$f''(-1) = -6 < 0$ → conferma che $x=-1$ è massimo ✅</li>
+                    <li>$f''(1) = 6 > 0$ → conferma che $x=1$ è minimo ✅</li>
+                    <li>$f''(0) = 0$ e $f''$ cambia segno → $x=0$ è un FLESSO</li>
+                </ul>
+            </div>
+
+            <h3>5. Problemi di Ottimizzazione</h3>
+            <div class="definizione">
+                <p><strong>Strategia per risolvere problemi di massimo/minimo:</strong></p>
+                <ol>
+                    <li>Identifica la grandezza da massimizzare/minimizzare</li>
+                    <li>Esprimi questa grandezza come funzione di una variabile</li>
+                    <li>Trova il dominio della funzione</li>
+                    <li>Calcola la derivata e trova i punti critici ($f'(x) = 0$)</li>
+                    <li>Verifica con la derivata seconda o lo studio del segno</li>
+                    <li>Controlla anche gli estremi del dominio!</li>
+                </ol>
+            </div>
+
+            <div class="esempio">
+                <h4>🏗️ Problema: Recinto di Area Massima</h4>
+                <p><strong>Situazione:</strong> Hai 100 metri di recinzione e vuoi creare un recinto rettangolare di area massima.</p>
+                <p><strong>Soluzione:</strong></p>
+                <ul>
+                    <li>Lati: $x$ e $y$</li>
+                    <li>Perimetro: $2x + 2y = 100$ → $y = 50 - x$</li>
+                    <li>Area: $A(x) = x \cdot y = x(50-x) = 50x - x^2$</li>
+                    <li>Derivata: $A'(x) = 50 - 2x$</li>
+                    <li>Punto critico: $50 - 2x = 0$ → $x = 25$</li>
+                    <li>Verifica: $A''(x) = -2 < 0$ → è un MASSIMO! ✅</li>
+                </ul>
+                <p><strong>Risposta:</strong> Il recinto deve essere un quadrato di lato 25 metri!</p>
+            </div>
+        </div>
+
+        <!-- SCHEDA 5: ESERCIZI GUIDATI -->
+        <div id="guidati" class="tab-content">
+            <h2>👨‍🏫 Esercizi Guidati</h2>
+            
+            <div class="esercizio">
+                <h3>Esercizio 1: Calcolo con la Definizione</h3>
+                <p><strong>Calcola la derivata di $f(x) = x^2 + 3x$ usando la definizione.</strong></p>
+                
+                <div class="soluzione" style="display: block;">
+                    <h4>📝 Soluzione Passo-Passo:</h4>
+                    
+                    <p><strong>Passo 1:</strong> Scriviamo la definizione</p>
+                    $$f'(x) = \lim_{h \to 0} \frac{f(x+h) - f(x)}{h}$$
+                    
+                    <p><strong>Passo 2:</strong> Calcoliamo $f(x+h)$</p>
+                    $$f(x+h) = (x+h)^2 + 3(x+h) = x^2 + 2xh + h^2 + 3x + 3h$$
+                    
+                    <p><strong>Passo 3:</strong> Calcoliamo il numeratore</p>
+                    $$f(x+h) - f(x) = x^2 + 2xh + h^2 + 3x + 3h - x^2 - 3x = 2xh + h^2 + 3h$$
+                    
+                    <p><strong>Passo 4:</strong> Dividiamo per $h$</p>
+                    $$\frac{f(x+h) - f(x)}{h} = \frac{2xh + h^2 + 3h}{h} = 2x + h + 3$$
+                    
+                    <p><strong>Passo 5:</strong> Calcoliamo il limite</p>
+                    $$f'(x) = \lim_{h \to 0} (2x + h + 3) = 2x + 3$$
+                    
+                    <p><strong>✅ Risposta: $f'(x) = 2x + 3$</strong></p>
+                </div>
+            </div>
+
+            <div class="esercizio">
+                <h3>Esercizio 2: Derivata del Prodotto</h3>
+                <p><strong>Calcola la derivata di $f(x) = (2x^3 + 1) \cdot e^x$</strong></p>
+                
+                <button class="toggle-btn" onclick="toggleSolution(this)">Mostra Soluzione</button>
+                <div class="soluzione">
+                    <h4>📝 Soluzione:</h4>
+                    <p>Usiamo la regola del prodotto: $(f \cdot g)' = f' \cdot g + f \cdot g'$</p>
+                    
+                    <p><strong>Identifico le funzioni:</strong></p>
+                    <ul>
+                        <li>$f(x) = 2x^3 + 1$ → $f'(x) = 6x^2$</li>
+                        <li>$g(x) = e^x$ → $g'(x) = e^x$</li>
+                    </ul>
+                    
+                    <p><strong>Applico la regola:</strong></p>
+                    $$y' = 6x^2 \cdot e^x + (2x^3 + 1) \cdot e^x$$
+                    $$= e^x(6x^2 + 2x^3 + 1)$$
+                    $$= e^x(2x^3 + 6x^2 + 1)$$
+                    
+                    <p><strong>✅ Risposta: $f'(x) = e^x(2x^3 + 6x^2 + 1)$</strong></p>
+                </div>
+            </div>
+
+            <div class="esercizio">
+                <h3>Esercizio 3: Derivata del Quoziente</h3>
+                <p><strong>Calcola la derivata di $f(x) = \frac{\sin(x)}{1+\cos(x)}$</strong></p>
+                
+                <button class="toggle-btn" onclick="toggleSolution(this)">Mostra Soluzione</button>
+                <div class="soluzione">
+                    <h4>📝 Soluzione:</h4>
+                    <p>Uso la regola del quoziente: $\left(\frac{f}{g}\right)' = \frac{f' \cdot g - f \cdot g'}{g^2}$</p>
+                    
+                    <p><strong>Identifico:</strong></p>
+                    <ul>
+                        <li>$f(x) = \sin(x)$ → $f'(x) = \cos(x)$</li>
+                        <li>$g(x) = 1 + \cos(x)$ → $g'(x) = -\sin(x)$</li>
+                    </ul>
+                    
+                    <p><strong>Applico:</strong></p>
+                    $$y' = \frac{\cos(x)(1+\cos(x)) - \sin(x)(-\sin(x))}{(1+\cos(x))^2}$$
+                    $$= \frac{\cos(x) + \cos^2(x) + \sin^2(x)}{(1+\cos(x))^2}$$
+                    
+                    <p><strong>Semplifico usando $\sin^2(x) + \cos^2(x) = 1$:</strong></p>
+                    $$= \frac{\cos(x) + 1}{(1+\cos(x))^2} = \frac{1}{1+\cos(x)}$$
+                    
+                    <p><strong>✅ Risposta: $f'(x) = \frac{1}{1+\cos(x)}$</strong></p>
+                </div>
+            </div>
+
+            <div class="esercizio">
+                <h3>Esercizio 4: Regola della Catena</h3>
+                <p><strong>Calcola la derivata di $f(x) = \ln(\sqrt{x^2 + 1})$</strong></p>
+                
+                <button class="toggle-btn" onclick="toggleSolution(this)">Mostra Soluzione</button>
+                <div class="soluzione">
+                    <h4>📝 Soluzione:</h4>
+                    
+                    <p><strong>Metodo 1: Regola della catena diretta</strong></p>
+                    <p>Funzione esterna: $\ln(t)$ con derivata $\frac{1}{t}$</p>
+                    <p>Funzione interna: $t = \sqrt{x^2+1}$ con derivata $\frac{2x}{2\sqrt{x^2+1}} = \frac{x}{\sqrt{x^2+1}}$</p>
+                    
+                    $$f'(x) = \frac{1}{\sqrt{x^2+1}} \cdot \frac{x}{\sqrt{x^2+1}} = \frac{x}{x^2+1}$$
+                    
+                    <p><strong>Metodo 2: Semplificazione prima</strong></p>
+                    $$f(x) = \ln(\sqrt{x^2+1}) = \ln[(x^2+1)^{1/2}] = \frac{1}{2}\ln(x^2+1)$$
+                    
+                    $$f'(x) = \frac{1}{2} \cdot \frac{1}{x^2+1} \cdot 2x = \frac{x}{x^2+1}$$
+                    
+                    <p><strong>✅ Risposta: $f'(x) = \frac{x}{x^2+1}$</strong></p>
+                </div>
+            </div>
+
+            <div class="esercizio">
+                <h3>Esercizio 5: Studio di Funzione Completo</h3>
+                <p><strong>Studia massimi, minimi e flessi di $f(x) = x^4 - 4x^3$</strong></p>
+                
+                <button class="toggle-btn" onclick="toggleSolution(this)">Mostra Soluzione</button>
+                <div class="soluzione">
+                    <h4>📝 Soluzione Completa:</h4>
+                    
+                    <p><strong>Passo 1: Derivata prima</strong></p>
+                    $$f'(x) = 4x^3 - 12x^2 = 4x^2(x - 3)$$
+                    
+                    <p><strong>Passo 2: Punti critici</strong></p>
+                    $$f'(x) = 0 \Rightarrow x = 0 \text{ oppure } x = 3$$
+                    
+                    <p><strong>Passo 3: Studio del segno di $f'(x)$</strong></p>
+                    <table>
+                        <tr>
+                            <th>Intervallo</th>
+                            <th>$4x^2$</th>
+                            <th>$(x-3)$</th>
+                            <th>$f'(x)$</th>
+                            <th>$f(x)$</th>
+                        </tr>
+                        <tr>
+                            <td>$x < 0$</td>
+                            <td>$+$</td>
+                            <td>$-$</td>
+                            <td>$-$</td>
+                            <td>Decrescente ↘</td>
+                        </tr>
+                        <tr>
+                            <td>$0 < x < 3$</td>
+                            <td>$+$</td>
+                            <td>$-$</td>
+                            <td>$-$</td>
+                            <td>Decrescente ↘</td>
+                        </tr>
+                        <tr>
+                            <td>$x > 3$</td>
+                            <td>$+$</td>
+                            <td>$+$</td>
+                            <td>$+$</td>
+                            <td>Crescente ↗</td>
+                        </tr>
+                    </table>
+                    
+                    <p><strong>$x = 0$:</strong> $f'$ NON cambia segno → <strong>FLESSO a tangente orizzontale</strong></p>
+                    <p><strong>$x = 3$:</strong> $f'$ passa da negativa a positiva → <strong>MINIMO</strong> ✅</p>
+                    <p>Valore: $f(3) = 81 - 108 = -27$</p>
+                    
+                    <p><strong>Passo 4: Derivata seconda</strong></p>
+                    $$f''(x) = 12x^2 - 24x = 12x(x-2)$$
+                    
+                    <p><strong>Passo 5: Studio concavità</strong></p>
+                    <ul>
+                        <li>$x < 0$: $f''(x) > 0$ → concava verso l'alto 😊</li>
+                        <li>$0 < x < 2$: $f''(x) < 0$ → concava verso il basso 🙁</li>
+                        <li>$x > 2$: $f''(x) > 0$ → concava verso l'alto 😊</li>
+                    </ul>
+                    
+                    <p><strong>Punti di flesso:</strong> $x = 0$ e $x = 2$ (cambio di concavità)</p>
+                    
+                    <p><strong>✅ Riepilogo:</strong></p>
+                    <ul>
+                        <li>Minimo in $(3, -27)$</li>
+                        <li>Flessi in $x = 0$ e $x = 2$</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="esercizio">
+                <h3>Esercizio 6: Problema di Ottimizzazione</h3>
+                <p><strong>Una lattina cilindrica deve contenere 1 litro ($1000 \text{ cm}^3$). Trovare raggio e altezza che minimizzano la superficie (quantità di materiale).</strong></p>
+                
+                <button class="toggle-btn" onclick="toggleSolution(this)">Mostra Soluzione</button>
+                <div class="soluzione">
+                    <h4>📝 Soluzione:</h4>
+                    
+                    <p><strong>Passo 1: Formule del cilindro</strong></p>
+                    <ul>
+                        <li>Volume: $V = \pi r^2 h = 1000$</li>
+                        <li>Superficie: $S = 2\pi r^2 + 2\pi rh$ (due basi + superficie laterale)</li>
+                    </ul>
+                    
+                    <p><strong>Passo 2: Esprimo $h$ in funzione di $r$</strong></p>
+                    $$h = \frac{1000}{\pi r^2}$$
+                    
+                    <p><strong>Passo 3: Esprimo $S$ in funzione di $r$ solo</strong></p>
+                    $$S(r) = 2\pi r^2 + 2\pi r \cdot \frac{1000}{\pi r^2} = 2\pi r^2 + \frac{2000}{r}$$
+                    
+                    <p><strong>Passo 4: Derivo</strong></p>
+                    $$S'(r) = 4\pi r - \frac{2000}{r^2}$$
+                    
+                    <p><strong>Passo 5: Punto critico</strong></p>
+                    $$4\pi r - \frac{2000}{r^2} = 0$$
+                    $$4\pi r = \frac{2000}{r^2}$$
+                    $$4\pi r^3 = 2000$$
+                    $$r^3 = \frac{500}{\pi}$$
+                    $$r = \sqrt[3]{\frac{500}{\pi}} \approx 5.42 \text{ cm}$$
+                    
+                    <p><strong>Passo 6: Altezza corrispondente</strong></p>
+                    $$h = \frac{1000}{\pi r^2} = \frac{1000}{\pi \cdot (500/\pi)^{2/3}} = 2\sqrt[3]{\frac{500}{\pi}} = 2r \approx 10.84 \text{ cm}$$
+                    
+                    <p><strong>Passo 7: Verifica (derivata seconda)</strong></p>
+                    $$S''(r) = 4\pi + \frac{4000}{r^3} > 0$$ 
+                    <p>È un MINIMO! ✅</p>
+                    
+                    <p><strong>✅ Risposta: $r \approx 5.42$ cm, $h \approx 10.84$ cm (notare che $h = 2r$!)</strong></p>
+                </div>
+            </div>
+        </div>
+
+        <!-- SCHEDA 6: ESERCIZI DA SVOLGERE -->
+        <div id="esercizi" class="tab-content">
+            <h2>✍️ Esercizi da Svolgere</h2>
+            <p><em>Clicca su "Mostra Soluzione" per vedere lo svolgimento completo. Gli esercizi sono ordinati per difficoltà crescente.</em></p>
+            
+            <h3>🟢 Livello Base</h3>
+            
+            <div class="esercizio">
+                <span class="difficolta facile">Facile</span>
+                <p><strong>Esercizio 1:</strong> Calcola le derivate delle seguenti funzioni:</p>
+                <ol type="a">
+                    <li>$f(x) = 5x^3 - 2x + 7$</li>
+                    <li>$f(x) = \sqrt{x} + \frac{1}{x}$</li>
+                    <li>$f(x) = e^x + \ln(x)$</li>
+                    <li>$f(x) = \sin(x) - 3\cos(x)$</li>
+                </ol>
+                
+                <button class="toggle-btn" onclick="toggleSolution(this)">Mostra Soluzione</button>
+                <div class="soluzione">
+                    <h4>💡 Soluzioni:</h4>
+                    <p><strong>a)</strong> $f'(x) = 15x^2 - 2$</p>
+                    <p><strong>b)</strong> $f'(x) = \frac{1}{2\sqrt{x}} - \frac{1}{x^2}$</p>
+                    <p><strong>c)</strong> $f'(x) = e^x + \frac{1}{x}$</p>
+                    <p><strong>d)</strong> $f'(x) = \cos(x) + 3\sin(x)$</p>
+                </div>
+            </div>
+
+            <div class="esercizio">
+                <span class="difficolta facile">Facile</span>
+                <p><strong>Esercizio 2:</strong> Trova l'equazione della retta tangente al grafico di $f(x) = x^2 - 4x + 3$ nel punto di ascissa $x_0 = 2$.</p>
+                
+                <button class="toggle-btn" onclick="toggleSolution(this)">Mostra Soluzione</button>
+                <div class="soluzione">
+                    <h4>💡 Soluzione:</h4>
+                    <p><strong>Passo 1:</strong> Calcolo $f(2)$</p>
+                    $$f(2) = 4 - 8 + 3 = -1$$
+                    <p>Punto: $(2, -1)$</p>
+                    
+                    <p><strong>Passo 2:</strong> Calcolo la derivata</p>
+                    $$f'(x) = 2x - 4$$
+                    
+                    <p><strong>Passo 3:</strong> Coefficiente angolare</p>
+                    $$m = f'(2) = 2(2) - 4 = 0$$
+                    
+                    <p><strong>Passo 4:</strong> Equazione della tangente</p>
+                    $$y - f(2) = f'(2)(x - 2)$$
+                    $$y - (-1) = 0 \cdot (x - 2)$$
+                    $$y = -1$$
+                    
+                    <p><strong>✅ La tangente è la retta orizzontale $y = -1$</strong></p>
+                </div>
+            </div>
+
+            <h3>🟡 Livello Intermedio</h3>
+            
+            <div class="esercizio">
+                <span class="difficolta medio">Medio</span>
+                <p><strong>Esercizio 3:</strong> Calcola le derivate:</p>
+                <ol type="a">
+                    <li>$f(x) = x^2 e^x$</li>
+                    <li>$f(x) = \frac{x+1}{x-1}$</li>
+                    <li>$f(x) = x\sin(x)$</li>
+                    <li>$f(x) = \frac{\ln(x)}{x}$</li>
+                </ol>
+                
+                <button class="toggle-btn" onclick="toggleSolution(this)">Mostra Soluzione</button>
+                <div class="soluzione">
+                    <h4>💡 Soluzioni:</h4>
+                    
+                    <p><strong>a)</strong> Prodotto: $(x^2)' e^x + x^2(e^x)'$</p>
+                    $$f'(x) = 2xe^x + x^2e^x = e^x(2x + x^2)$$
+                    
+                    <p><strong>b)</strong> Quoziente:</p>
+                    $$f'(x) = \frac{1 \cdot (x-1) - (x+1) \cdot 1}{(x-1)^2} = \frac{x-1-x-1}{(x-1)^2} = \frac{-2}{(x-1)^2}$$
+                    
+                    <p><strong>c)</strong> Prodotto:</p>
+                    $$f'(x) = 1 \cdot \sin(x) + x \cdot \cos(x) = \sin(x) + x\cos(x)$$
+                    
+                    <p><strong>d)</strong> Quoziente:</p>
+                    $$f'(x) = \frac{\frac{1}{x} \cdot x - \ln(x) \cdot 1}{x^2} = \frac{1 - \ln(x)}{x^2}$$
+                </div>
+            </div>
+
+            <div class="esercizio">
+                <span class="difficolta medio">Medio</span>
+                <p><strong>Esercizio 4:</strong> Calcola le derivate delle funzioni composte:</p>
+                <ol type="a">
+                    <li>$f(x) = e^{2x+1}$</li>
+                    <li>$f(x) = \sin(x^2)$</li>
+                    <li>$f(x) = \ln(3x^2 + 1)$</li>
+                    <li>$f(x) = (x^2 - 1)^5$</li>
+                </ol>
+                
+                <button class="toggle-btn" onclick="toggleSolution(this)">Mostra Soluzione</button>
+                <div class="soluzione">
+                    <h4>💡 Soluzioni:</h4>
+                    
+                    <p><strong>a)</strong> $f'(x) = e^{2x+1} \cdot 2 = 2e^{2x+1}$</p>
+                    
+                    <p><strong>b)</strong> $f'(x) = \cos(x^2) \cdot 2x = 2x\cos(x^2)$</p>
+                    
+                    <p><strong>c)</strong> $f'(x) = \frac{1}{3x^2+1} \cdot 6x = \frac{6x}{3x^2+1}$</p>
+                    
+                    <p><strong>d)</strong> $f'(x) = 5(x^2-1)^4 \cdot 2x = 10x(x^2-1)^4$</p>
+                </div>
+            </div>
+
+            <div class="esercizio">
+                <span class="difficolta medio">Medio</span>
+                <p><strong>Esercizio 5:</strong> Trova i punti stazionari di $f(x) = x^3 - 6x^2 + 9x + 1$ e determina se sono massimi o minimi.</p>
+                
+                <button class="toggle-btn" onclick="toggleSolution(this)">Mostra Soluzione</button>
+                <div class="soluzione">
+                    <h4>💡 Soluzione:</h4>
+                    
+                    <p><strong>Derivata prima:</strong></p>
+                    $$f'(x) = 3x^2 - 12x + 9 = 3(x^2 - 4x + 3) = 3(x-1)(x-3)$$
+                    
+                    <p><strong>Punti stazionari:</strong> $x = 1$ e $x = 3$</p>
+                    
+                    <p><strong>Studio del segno:</strong></p>
+                    <ul>
+                        <li>$x < 1$: $f'(x) > 0$ (crescente)</li>
+                        <li>$1 < x < 3$: $f'(x) < 0$ (decrescente)</li>
+                        <li>$x > 3$: $f'(x) > 0$ (crescente)</li>
+                    </ul>
+                    
+                    <p><strong>✅ Conclusione:</strong></p>
+                    <ul>
+                        <li>$x = 1$: MASSIMO (da crescente a decrescente)</li>
+                        <li>$x = 3$: MINIMO (da decrescente a crescente)</li>
+                    </ul>
+                    
+                    <p><strong>Valori:</strong></p>
+                    <ul>
+                        <li>$f(1) = 1 - 6 + 9 + 1 = 5$ → Massimo in $(1, 5)$</li>
+                        <li>$f(3) = 27 - 54 + 27 + 1 = 1$ → Minimo in $(3, 1)$</li>
+                    </ul>
+                </div>
+            </div>
+
+            <h3>🔴 Livello Avanzato</h3>
+            
+            <div class="esercizio">
+                <span class="difficolta difficile">Difficile</span>
+                <p><strong>Esercizio 6:</strong> Calcola le derivate:</p>
+                <ol type="a">
+                    <li>$f(x) = e^{x^2}\sin(3x)$</li>
+                    <li>$f(x) = \frac{e^x}{\ln(x)}$</li>
+                    <li>$f(x) = \sin(\ln(x^2+1))$</li>
+                    <li>$f(x) = x^x$ (suggerimento: usa i logaritmi!)</li>
+                </ol>
+                
+                <button class="toggle-btn" onclick="toggleSolution(this)">Mostra Soluzione</button>
+                <div class="soluzione">
+                    <h4>💡 Soluzioni:</h4>
+                    
+                    <p><strong>a)</strong> Prodotto + Catena:</p>
+                    $$f'(x) = (e^{x^2})'\sin(3x) + e^{x^2}(\sin(3x))'$$
+                    $$= e^{x^2} \cdot 2x \cdot \sin(3x) + e^{x^2} \cdot \cos(3x) \cdot 3$$
+                    $$= e^{x^2}[2x\sin(3x) + 3\cos(3x)]$$
+                    
+                    <p><strong>b)</strong> Quoziente:</p>
+                    $$f'(x) = \frac{e^x \cdot \ln(x) - e^x \cdot \frac{1}{x}}{[\ln(x)]^2} = \frac{e^x[\ln(x) - \frac{1}{x}]}{[\ln(x)]^2}$$
+                    
+                    <p><strong>c)</strong> Catena multipla:</p>
+                    $$f'(x) = \cos(\ln(x^2+1)) \cdot \frac{1}{x^2+1} \cdot 2x = \frac{2x\cos(\ln(x^2+1))}{x^2+1}$$
+                    
+                    <p><strong>d)</strong> Derivata logaritmica:</p>
+                    $$\ln(y) = x\ln(x)$$
+                    $$\frac{y'}{y} = \ln(x) + x \cdot \frac{1}{x} = \ln(x) + 1$$
+                    $$y' = x^x[\ln(x) + 1]$$
+                </div>
+            </div>
+
+            <div class="esercizio">
+                <span class="difficolta difficile">Difficile</span>
+                <p><strong>Esercizio 7:</strong> Studia completamente la funzione $f(x) = x^2e^{-x}$ (massimi, minimi, flessi, concavità).</p>
+                
+                <button class="toggle-btn" onclick="toggleSolution(this)">Mostra Soluzione</button>
+                <div class="soluzione">
+                    <h4>💡 Soluzione Completa:</h4>
+                    
+                    <p><strong>Derivata prima (prodotto):</strong></p>
+                    $$f'(x) = 2x \cdot e^{-x} + x^2 \cdot e^{-x} \cdot (-1) = e^{-x}(2x - x^2) = xe^{-x}(2-x)$$
+                    
+                    <p><strong>Punti critici:</strong> $x = 0$ e $x = 2$</p>
+                    
+                    <p><strong>Studio segno $f'(x)$:</strong></p>
+                    <ul>
+                        <li>$x < 0$: negativo (decrescente)</li>
+                        <li>$0 < x < 2$: positivo (crescente)</li>
+                        <li>$x > 2$: negativo (decrescente)</li>
+                    </ul>
+                    
+                    <p><strong>Conclusioni prima derivata:</strong></p>
+                    <ul>
+                        <li>$x = 0$: MINIMO, $f(0) = 0$</li>
+                        <li>$x = 2$: MASSIMO, $f(2) = 4e^{-2} \approx 0.54$</li>
+                    </ul>
+                    
+                    <p><strong>Derivata seconda:</strong></p>
+                    $$f''(x) = e^{-x}(2-x) + xe^{-x}(-1)(2-x) + xe^{-x}(-1)$$
+                    $$= e^{-x}[(2-x) - x(2-x) - x]$$
+                    $$= e^{-x}[2 - x - 2x + x^2 - x]$$
+                    $$= e^{-x}(x^2 - 4x + 2)$$
+                    
+                    <p><strong>Punti di flesso:</strong> $x^2 - 4x + 2 = 0$</p>
+                    $$x = \frac{4 \pm \sqrt{16-8}}{2} = \frac{4 \pm \sqrt{8}}{2} = 2 \pm \sqrt{2}$$
+                    $$x_1 \approx 0.59, \quad x_2 \approx 3.41$$
+                    
+                    <p><strong>✅ Riepilogo:</strong></p>
+                    <ul>
+                        <li>Minimo in $(0, 0)$</li>
+                        <li>Massimo in $(2, 4e^{-2})$</li>
+                        <li>Flessi in $x = 2 - \sqrt{2}$ e $x = 2 + \sqrt{2}$</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="esercizio">
+                <span class="difficolta difficile">Difficile</span>
+                <p><strong>Esercizio 8 (Problema applicato):</strong> Un'azienda produce $x$ unità di un prodotto. Il ricavo è $R(x) = 100x$ e il costo è $C(x) = x^2 + 20x + 500$. Trova il numero di unità che massimizza il profitto.</p>
+                
+                <button class="toggle-btn" onclick="toggleSolution(this)">Mostra Soluzione</button>
+                <div class="soluzione">
+                    <h4>💡 Soluzione:</h4>
+                    
+                    <p><strong>Passo 1:</strong> Funzione profitto</p>
+                    $$P(x) = R(x) - C(x) = 100x - x^2 - 20x - 500 = -x^2 + 80x - 500$$
+                    
+                    <p><strong>Passo 2:</strong> Derivata</p>
+                    $$P'(x) = -2x + 80$$
+                    
+                    <p><strong>Passo 3:</strong> Punto critico</p>
+                    $$-2x + 80 = 0 \Rightarrow x = 40$$
+                    
+                    <p><strong>Passo 4:</strong> Verifica (derivata seconda)</p>
+                    $$P''(x) = -2 < 0$$
+                    <p>È un MASSIMO! ✅</p>
+                    
+                    <p><strong>Passo 5:</strong> Profitto massimo</p>
+                    $$P(40) = -(40)^2 + 80(40) - 500 = -1600 + 3200 - 500 = 1100$$
+                    
+                    <p><strong>✅ Risposta: Producendo 40 unità si ottiene il profitto massimo di €1100</strong></p>
+                </div>
+            </div>
+
+            <div class="esercizio">
+                <span class="difficolta difficile">Difficile</span>
+                <p><strong>Esercizio 9 (Challenge):</strong> Dimostra che per ogni $n \in \mathbb{N}$, la derivata di $x^n$ è $nx^{n-1}$ usando la definizione di derivata e il binomio di Newton.</p>
+                
+                <button class="toggle-btn" onclick="toggleSolution(this)">Mostra Soluzione</button>
+                <div class="soluzione">
+                    <h4>💡 Dimostrazione:</h4>
+                    
+                    <p><strong>Partiamo dalla definizione:</strong></p>
+                    $$\frac{d}{dx}(x^n) = \lim_{h \to 0} \frac{(x+h)^n - x^n}{h}$$
+                    
+                    <p><strong>Sviluppo con il binomio di Newton:</strong></p>
+                    $$(x+h)^n = x^n + nx^{n-1}h + \frac{n(n-1)}{2}x^{n-2}h^2 + \cdots + h^n$$
+                    
+                    <p><strong>Sostituisco nel limite:</strong></p>
+                    $$= \lim_{h \to 0} \frac{x^n + nx^{n-1}h + \frac{n(n-1)}{2}x^{n-2}h^2 + \cdots + h^n - x^n}{h}$$
+                    
+                    $$= \lim_{h \to 0} \frac{nx^{n-1}h + \frac{n(n-1)}{2}x^{n-2}h^2 + \cdots + h^n}{h}$$
+                    
+                    <p><strong>Semplifico per $h$:</strong></p>
+                    $$= \lim_{h \to 0} \left(nx^{n-1} + \frac{n(n-1)}{2}x^{n-2}h + \cdots + h^{n-1}\right)$$
+                    
+                    <p><strong>Calcolo il limite (tutti i termini con $h$ vanno a 0):</strong></p>
+                    $$= nx^{n-1}$$
+                    
+                    <p><strong>✅ Q.E.D. (Quod Erat Demonstrandum)</strong></p>
+                </div>
+            </div>
+        </div>
+
+        <!-- SCHEDA 7: ERRORI COMUNI -->
+        <div id="errori" class="tab-content">
+            <h2>⚠️ Errori Comuni e Come Evitarli</h2>
+            
+            <p><strong>Questa sezione è FONDAMENTALE!</strong> Anche gli studenti più bravi commettono questi errori. Impara a riconoscerli e evitarli! 🎯</p>
+
+            <div class="errore-comune">
+                <h3>❌ ERRORE 1: Confondere la derivata del prodotto</h3>
+                <p><strong>SBAGLIATO:</strong> $(f \cdot g)' = f' \cdot g'$ ❌</p>
+                <p><strong>GIUSTO:</strong> $(f \cdot g)' = f' \cdot g + f \cdot g'$ ✅</p>
+                
+                <div class="esempio">
+                    <p><strong>Esempio dell'errore:</strong></p>
+                    <p>$f(x) = x \sin(x)$</p>
+                    <p>❌ SBAGLIATO: $f'(x) = 1 \cdot \cos(x) = \cos(x)$</p>
+                    <p>✅ GIUSTO: $f'(x) = 1 \cdot \sin(x) + x \cdot \cos(x) = \sin(x) + x\cos(x)$</p>
+                </div>
+                
+                <p><strong>💡 Come evitarlo:</strong> Ricorda la regola cantandola: "derivata del primo per il secondo PIÙ primo per derivata del secondo"!</p>
+            </div>
+
+            <div class="errore-comune">
+                <h3>❌ ERRORE 2: Sbagliare il segno nella derivata del quoziente</h3>
+                <p><strong>SBAGLIATO:</strong> $\left(\frac{f}{g}\right)' = \frac{f' \cdot g + f \cdot g'}{g^2}$ ❌</p>
+                <p><strong>GIUSTO:</strong> $\left(\frac{f}{g}\right)' = \frac{f' \cdot g - f \cdot g'}{g^2}$ ✅</p>
+                
+                <div class="esempio">
+                    <p><strong>Esempio:</strong> $f(x) = \frac{x}{x+1}$</p>
+                    <p>✅ GIUSTO: $f'(x) = \frac{1(x+1) - x \cdot 1}{(x+1)^2} = \frac{1}{(x+1)^2}$</p>
+                </div>
+                
+                <p><strong>💡 Come evitarlo:</strong> "Sopra per derivata sotto MENO sopra per derivata sotto"!</p>
+            </div>
+
+            <div class="errore-comune">
+                <h3>❌ ERRORE 3: Dimenticare la regola della catena</h3>
+                <p><strong>SBAGLIATO:</strong> Se $f(x) = \sin(3x)$ allora $f'(x) = \cos(3x)$ ❌</p>
+                <p><strong>GIUSTO:</strong> $f'(x) = \cos(3x) \cdot 3 = 3\cos(3x)$ ✅</p>
+                
+                <div class="esempio">
+                    <p><strong>Altri esempi comuni:</strong></p>
+                    <ul>
+                        <li>$f(x) = e^{2x}$ → ❌ $f'(x) = e^{2x}$ SBAGLIATO!</li>
+                        <li>✅ $f'(x) = e^{2x} \cdot 2 = 2e^{2x}$ GIUSTO!</li>
+                        <li>$f(x) = (x^2+1)^3$ → ❌ $f'(x) = 3(x^2+1)^2$ SBAGLIATO!</li>
+                        <li>✅ $f'(x) = 3(x^2+1)^2 \cdot 2x = 6x(x^2+1)^2$ GIUSTO!</li>
+                    </ul>
+                </div>
+                
+                <p><strong>💡 Come evitarlo:</strong> Ogni volta che vedi una funzione "dentro" un'altra, ricorda: derivata esterna × derivata interna!</p>
+            </div>
+
+            <div class="errore-comune">
+                <h3>❌ ERRORE 4: Confondere il segno del coseno</h3>
+                <p><strong>SBAGLIATO:</strong> $(\cos x)' = \sin x$ ❌</p>
+                <p><strong>GIUSTO:</strong> $(\cos x)' = -\sin x$ ✅</p>
+                
+                <p><strong>💡 Come evitarlo:</strong> Ricorda il "ciclo delle derivate trigonometriche":</p>
+                <ul>
+                    <li>$\sin x$ → $\cos x$ (senza segno)</li>
+                    <li>$\cos x$ → $-\sin x$ (CON segno meno!)</li>
+                    <li>$\tan x$ → $\frac{1}{\cos^2 x}$ (sempre positivo)</li>
+                </ul>
+            </div>
+
+            <div class="errore-comune">
+                <h3>❌ ERRORE 5: Dominio della derivata</h3>
+                <p><strong>Attenzione!</strong> Il dominio della derivata può essere diverso dal dominio della funzione!</p>
+                
+                <div class="esempio">
+                    <p><strong>Esempio:</strong> $f(x) = |x|$</p>
+                    <ul>
+                        <li>Dominio di $f$: $\mathbb{R}$</li>
+                        <li>$f$ non è derivabile in $x = 0$ (punto angoloso)</li>
+                        <li>Dominio di $f'$: $\mathbb{R} \setminus \{0\}$</li>
+                    </ul>
+                </div>
+                
+                <p><strong>💡 Come evitarlo:</strong> Dopo aver derivato, controlla sempre:</p>
+                <ol>
+                    <li>Ci sono punti in cui la funzione originale non è derivabile?</li>
+                    <li>La formula della derivata ha senso in tutto il dominio?</li>
+                </ol>
+            </div>
+
+            <div class="errore-comune">
+                <h3>❌ ERRORE 6: $f'(x_0) = 0$ non implica sempre massimo/minimo</h3>
+                <p><strong>Esempio controesempio:</strong> $f(x) = x^3$</p>
+                <ul>
+                    <li>$f'(x) = 3x^2$</li>
+                    <li>$f'(0) = 0$</li>
+                    <li>MA $x = 0$ NON è né massimo né minimo! È un FLESSO a tangente orizzontale!</li>
+                </ul>
+                
+                <p><strong>💡 Come evitarlo:</strong> Dopo aver trovato i punti critici, SEMPRE:</p>
+                <ol>
+                    <li>Studia il segno di $f'(x)$ intorno al punto</li>
+                    <li>OPPURE usa la derivata seconda: $f''(x_0) > 0$ → minimo, $f''(x_0) < 0$ → massimo</li>
+                </ol>
+            </div>
+
+            <div class="errore-comune">
+                <h3>❌ ERRORE 7: Errori algebrici dopo la derivazione</h3>
+                <p>Spesso si deriva correttamente ma si sbaglia a semplificare!</p>
+                
+                <div class="esempio">
+                    <p><strong>Esempio:</strong> $f(x) = \frac{x^2}{x+1}$</p>
+                    <p>Derivata corretta: $f'(x) = \frac{2x(x+1) - x^2}{(x+1)^2}$</p>
+                    <p>❌ SBAGLIATO: lasciare così senza semplificare</p>
+                    <p>✅ GIUSTO: $f'(x) = \frac{2x^2 + 2x - x^2}{(x+1)^2} = \frac{x^2 + 2x}{(x+1)^2} = \frac{x(x+2)}{(x+1)^2}$</p>
+                </div>
+                
+                <p><strong>💡 Come evitarlo:</strong> Semplifica sempre il risultato finale! Ti aiuterà nello studio del segno.</p>
+            </div>
+
+            <div class="errore-comune">
+                <h3>❌ ERRORE 8: Copiare male dal testo</h3>
+                <p>È l'errore più stupido ma anche più comune!</p>
+                <ul>
+                    <li>Scambiare $+$ con $-$</li>
+                    <li>Copiare $x^2$ invece di $x^3$</li>
+                    <li>Dimenticare parentesi</li>
+                </ul>
+                
+                <p><strong>💡 Come evitarlo:</strong></p>
+                <ol>
+                    <li>Leggi l'esercizio DUE volte prima di iniziare</li>
+                    <li>Controlla di aver copiato correttamente</li>
+                    <li>Alla fine, ricontrolla il testo originale</li>
+                </ol>
+            </div>
+
+            <div class="errore-comune">
+                <h3>❌ ERRORE 9: Non controllare i calcoli</h3>
+                <p><strong>Errori di calcolo tipici:</strong></p>
+                <ul>
+                    <li>$(x+h)^2 = x^2 + h^2$ ❌ (dimenticare il termine $2xh$)</li>
+                    <li>$\frac{a+b}{c} = \frac{a}{c} + b$ ❌ (non puoi "spezzare" così!)</li>
+                    <li>Errori nel calcolare limiti banali</li>
+                </ul>
+                
+                <p><strong>💡 Come evitarlo:</strong> Alla fine dell'esercizio, riserva 2-3 minuti per ricontrollare TUTTI i passaggi!</p>
+            </div>
+
+            <div class="errore-comune">
+                <h3>❌ ERRORE 10: Confondere derivata con integrale</h3>
+                <p>A volte, sotto stress, si fa confusione con l'operazione inversa!</p>
+                <ul>
+                    <li>La derivata ABBASSA la potenza: $x^3 \to 3x^2$</li>
+                    <li>L'integrale ALZA la potenza: $x^2 \to \frac{x^3}{3}$</li>
+                </ul>
+            </div>
+
+            <div class="attenzione">
+                <h3>🎯 Consigli Pratici per Evitare Errori</h3>
+                <ol>
+                    <li>✅ <strong>Scrivi le formule:</strong> Prima di iniziare, scrivi la regola che userai</li>
+                    <li>✅ <strong>Lavora con ordine:</strong> Un passaggio per volta, senza saltare</li>
+                    <li>✅ <strong>Usa le parentesi:</strong> Meglio una parentesi in più che sbagliare</li>
+                    <li>✅ <strong>Controlla dimensionalmente:</strong> La derivata di una funzione deve "somigliare" alla funzione stessa</li>
+                    <li>✅ <strong>Verifica con casi particolari:</strong> Se $f'(x) = 2x$, allora $f'(0) = 0$ (ha senso?)</li>
+                    <li>✅ <strong>Rilleggi tutto:</strong> Sempre, prima di consegnare!</li>
+                    <li>✅ <strong>Usa la calcolatrice:</strong> Quando permesso, per verificare calcoli numerici</li>
+                    <li>✅ <strong>Non avere fretta:</strong> Meglio finire bene 8 esercizi che male 10</li>
+                </ol>
+            </div>
+
+            <div class="definizione">
+                <h3>📋 Checklist Finale Prima di Consegnare</h3>
+                <ul>
+                    <li>☑️ Ho riletto il testo e ho risposto alla domanda?</li>
+                    <li>☑️ Ho controllato i segni (+ e -)?</li>
+                    <li>☑️ Ho applicato correttamente la regola della catena dove serviva?</li>
+                    <li>☑️ Ho semplificato i risultati?</li>
+                    <li>☑️ Il dominio ha senso?</li>
+                    <li>☑️ Ho verificato massimi/minimi con derivata seconda o studio del segno?</li>
+                    <li>☑️ Ho scritto chiaramente i passaggi?</li>
+                    <li>☑️ Ho indicato le unità di misura (se richiesto)?</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function openTab(evt, tabName) {
+            var i, tabcontent, tabbuttons;
+            
+            tabcontent = document.getElementsByClassName("tab-content");
+            for (i = 0; i < tabcontent.length; i++) {
+                tabcontent[i].classList.remove("active");
+            }
+            
+            tabbuttons = document.getElementsByClassName("tab-button");
+            for (i = 0; i < tabbuttons.length; i++) {
+                tabbuttons[i].classList.remove("active");
+            }
+            
+            document.getElementById(tabName).classList.add("active");
+            evt.currentTarget.classList.add("active");
+        }
+        
+        function toggleSolution(button) {
+            var solution = button.nextElementSibling;
+            if (solution.style.display === "none" || solution.style.display === "") {
+                solution.style.display = "block";
+                button.textContent = "Nascondi Soluzione";
+                button.style.background = "#764ba2";
+            } else {
+                solution.style.display = "none";
+                button.textContent = "Mostra Soluzione";
+                button.style.background = "#667eea";
+            }
+        }
+    </script>
+</body>
+</html>
